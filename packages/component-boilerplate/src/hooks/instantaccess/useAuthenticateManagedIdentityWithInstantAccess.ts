@@ -11,11 +11,11 @@ import { useMutation } from "../graphql/useMutation.ts";
 
 interface AuthenticateManagedIdentityWithInstantAccessVariables {
   email: string;
-  firstName: string;
-  lastName: string;
-  locale: string;
-  countryCode: string;
-  cookies: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  locale?: string | null;
+  countryCode?: string | null;
+  cookies?: string | null;
 }
 
 interface AuthenticateManagedIdentityWithInstantAccessResult {
