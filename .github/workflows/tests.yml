@@ -28,6 +28,9 @@ jobs:
           - package: component-environment
             node-version: 24.x
             check: true
+          - package: program-boilerplate
+            node-version: 24.x
+            check: true
 
     steps:
       - name: Checkout
