@@ -30,6 +30,22 @@ function getSchema(): GraphQLSchema {
   return schema;
 }
 
+// Mocks draw randomness at request time (see `withSeed`) and keep no state, so
+// every client without custom mocks can share one mocked schema. This relies on
+// @graphql-tools/mock 7: from 8, addMocksToSchema keeps a MockStore that caches
+// generated values per schema, which would leak data across seeds and clients.
+let sharedDefaultMocks: Mocks | undefined;
+let defaultMockedSchema: GraphQLSchema | undefined;
+function getMockedSchema(mocks?: Mocks): GraphQLSchema {
+  const base = getSchema();
+  sharedDefaultMocks ??= defaultMocks(base);
+  if (mocks) {
+    return addMocksToSchema({ schema: base, mocks: mergeMocks(sharedDefaultMocks, mocks) });
+  }
+  defaultMockedSchema ??= addMocksToSchema({ schema: base, mocks: sharedDefaultMocks });
+  return defaultMockedSchema;
+}
+
 export interface CannedOptions {
   /** Per-type mocks merged over the realistic defaults, e.g. `{ Query: () => ({ ... }) }`. */
   mocks?: Mocks;
@@ -53,11 +69,7 @@ export class CannedGraphQLClient {
   private readonly options: CannedOptions;
 
   constructor(options: CannedOptions = {}) {
-    const base = getSchema();
-    this.schema = addMocksToSchema({
-      schema: base,
-      mocks: mergeMocks(defaultMocks(base), options.mocks),
-    });
+    this.schema = getMockedSchema(options.mocks);
     this.options = options;
   }
 
