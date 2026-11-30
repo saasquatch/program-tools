@@ -97,9 +97,9 @@ export interface RunProgramTestsOptions {
 }
 
 export async function runProgramTests(opts: RunProgramTestsOptions) {
-  // Disable all logging during tests unless the consumer has already set a
-  // level.
-  process.env["PROGRAM_LOG_LEVEL"] ??= "none";
+  // Silence the program-boilerplate logger during tests unless the consumer has
+  // already set a level. "emerg" is the quietest level the logger accepts.
+  process.env["PROGRAM_LOG_LEVEL"] ??= "emerg";
 
   const liveUrl = process.env["SSQT_TEST_SUITE_LIVE_URL"];
   if (liveUrl) {

@@ -58,4 +58,14 @@ Given("the following users exist:", (table: DataTable) => {
 });
 ```
 
-Run the tests with `node --test`.
+Run the tests with `node --test`. Programs usually create their logger when the program
+module is imported, which happens before `runProgramTests` runs, so set the log level in
+the test script to keep the output quiet:
+
+```json
+{
+  "scripts": {
+    "test": "PROGRAM_LOG_LEVEL=emerg node --test __tests__/program-tests.ts"
+  }
+}
+```

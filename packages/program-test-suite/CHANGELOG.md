@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the test suite now runs on the Node.js test runner (`node:test`) instead
+  of Jest. The `jestConfig` export is removed.
+- **Breaking:** `runProgramTests` takes a single options object and returns a promise.
+- **Breaking:** step definitions are registered with the exported `Given`, `When` and
+  `Then` functions when their module is imported, instead of being passed to
+  `runProgramTests` as jest-cucumber `StepDefinitions`.
+- **Breaking:** the package is now published as an ES module only and requires Node.js 24
+  or later.
+- **Breaking:** requires `@saasquatch/program-boilerplate` 5.
+- A scenario now reports every undefined or ambiguous step at once.
+- Replaced `faker` with `@faker-js/faker`.
+
+### Added
+
+- Set `SSQT_TEST_SUITE_LIVE_URL` to run the scenarios against a deployed program over
+  HTTP instead of in-process.
+- Fixture and assertion helpers: `getTestUser`, `updateTestUser`, `parseTestNumber`,
+  `parseTestSegments`, `getIntrospectionTemplate`, `getIntrospectionErrors` and
+  `assertIntrospectionErrors`.
+- New built-in steps for referring relationships, referrer segments and event amounts.
+
+### Removed
+
+- Removed the `jest`, `ts-jest`, `jest-cucumber` and `glob` dependencies.
+
 ## [2.4.2] - 2023-04-20
 
 ### Changed
