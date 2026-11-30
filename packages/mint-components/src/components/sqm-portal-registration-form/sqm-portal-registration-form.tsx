@@ -1,7 +1,7 @@
 import { isDemo, navigation } from "@saasquatch/component-boilerplate";
 import { withHooks } from "@saasquatch/stencil-hooks";
 import { Component, h, Prop, State } from "@stencil/core";
-import deepmerge from "deepmerge";
+import { demoMerge } from "../../utils/demoMerge";
 import { DemoData } from "../../global/demo";
 import {
   PortalRegistrationFormView,
@@ -19,6 +19,7 @@ import { usePortalRegistrationForm } from "./usePortalRegistrationForm";
  * @csspart input-label - The input label
  * @csspart input-base - The input base
  * @csspart primarybutton-base - The primary button base
+ * @csspart secondarybutton-base - The secondary button base
  */
 @Component({
   tag: "sqm-portal-registration-form",
@@ -210,6 +211,7 @@ export class PortalRegistrationForm {
       secondaryButton: (
         <slot name="secondaryButton">
           <sl-button
+            exportparts="base: secondarybutton-base"
             type="text"
             disabled={states.loading}
             onClick={() => navigation.push(states.loginPath)}
@@ -251,7 +253,7 @@ export class PortalRegistrationForm {
 function useRegisterDemo(
   props: PortalRegistrationForm
 ): Pick<PortalRegistrationFormViewProps, "states" | "callbacks" | "refs"> {
-  return deepmerge(
+  return demoMerge(
     {
       states: {
         error: "",
@@ -271,7 +273,6 @@ function useRegisterDemo(
         formRef: {},
       },
     },
-    props.demoData || {},
-    { arrayMerge: (_, a) => a }
+    props.demoData || {}
   );
 }

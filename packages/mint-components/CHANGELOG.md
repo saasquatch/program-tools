@@ -1,5 +1,49 @@
 # Changelog
 
+## 2.5.9
+
+### Patch Changes
+
+- [#574](https://github.com/saasquatch/program-tools/pull/574) [`122d610`](https://github.com/saasquatch/program-tools/commit/122d6104019c48ed079a21790fc81e5aa0728fda) Thanks [@AndiLuo](https://github.com/AndiLuo)! - Update sqm-partner-info-modal to not prefill country and throw locale country to the top of the select
+
+## 2.5.8
+
+### Patch Changes
+
+- [#561](https://github.com/saasquatch/program-tools/pull/561) [`99f5ecc`](https://github.com/saasquatch/program-tools/commit/99f5eccd4c5cc073d7fefa9016c247e65dbc6721) Thanks [@00salmon](https://github.com/00salmon)! - Remove signed user JWTs from stories and demo registration flows. Stories now render from canned GraphQL data (`@saasquatch/component-boilerplate/canned`) instead of live staging tenants, and the instant-access and referred registration demos use an unsigned token.
+
+  - `@saasquatch/component-boilerplate` ^1.6.13. Component behaviour is unchanged.
+
+## 2.5.7
+
+### Patch Changes
+
+- [#570](https://github.com/saasquatch/program-tools/pull/570) [`b294005`](https://github.com/saasquatch/program-tools/commit/b294005896bac21e10f46288e47ea55e90caed47) Thanks [@AndiLuo](https://github.com/AndiLuo)! - Fix unneeded params being queried which resulted in very long load times from usePayoutStatus.ts
+
+## 2.5.6
+
+### Patch Changes
+
+- [#565](https://github.com/saasquatch/program-tools/pull/565) [`48d4b71`](https://github.com/saasquatch/program-tools/commit/48d4b711c1d6839aed205a99c299f111606475ce) Thanks [@AndiLuo](https://github.com/AndiLuo)! - Export secondaryButton parts in sqm-portal-register
+
+## 2.5.5
+
+### Patch Changes
+
+- [#560](https://github.com/saasquatch/program-tools/pull/560) [`857a1b8`](https://github.com/saasquatch/program-tools/commit/857a1b8777766797d8489323ba7785b6c0970bbf) Thanks [@ashley-osuna](https://github.com/ashley-osuna)! - Dependency and security update. Component APIs are unchanged.
+
+  - Built with `@stencil/core` 2.22 (was 2.4), which regenerates the compiled output and loader.
+  - `@saasquatch/component-boilerplate` ^1.6.12.
+  - Editor demo previews merge `demoData` with `@fastify/deepmerge` instead of `deepmerge`, which has an unfixed advisory. Merging is unchanged: `demoData` arrays still replace defaults. `__proto__`, `constructor` and `prototype` keys are now ignored.
+  - `jsonpointer` 5 for form field names: `__proto__`, `constructor` and `prototype` path segments are ignored at any depth.
+  - `@saasquatch/stencilbook`, `deepmerge`, `dom-context` and `fast-equals` are no longer installed as runtime dependencies.
+
+- [#560](https://github.com/saasquatch/program-tools/pull/560) [`857a1b8`](https://github.com/saasquatch/program-tools/commit/857a1b8777766797d8489323ba7785b6c0970bbf) Thanks [@ashley-osuna](https://github.com/ashley-osuna)! - `sqm-email-verification` no longer throws `Cannot read properties of null (reading 'email')` when the user lookup returns no viewer
+
+- [#560](https://github.com/saasquatch/program-tools/pull/560) [`857a1b8`](https://github.com/saasquatch/program-tools/commit/857a1b8777766797d8489323ba7785b6c0970bbf) Thanks [@ashley-osuna](https://github.com/ashley-osuna)! - `sqm-widget-verification` only shows the partner info step once the participant has a cash reward that is not cancelled or expired; otherwise verified participants go straight to the verified content
+
+- [#560](https://github.com/saasquatch/program-tools/pull/560) [`857a1b8`](https://github.com/saasquatch/program-tools/commit/857a1b8777766797d8489323ba7785b6c0970bbf) Thanks [@ashley-osuna](https://github.com/ashley-osuna)! - `sqm-widget-verification` dialog is aligned to the top of the widget instead of its vertical centre, so participants no longer scroll through tall embedded widgets to find it
+
 ## 2.5.4
 
 ### Patch Changes
