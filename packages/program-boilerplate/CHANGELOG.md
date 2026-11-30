@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the package is now published as an ES module only. CommonJS consumers
+  must migrate to ESM.
+- **Breaking:** the minimum supported Node.js version is now 24.
+- **Breaking:** `getLogger` throws on an unrecognized log level instead of falling back to
+  `info`. Valid levels are those exported as `LOG_LEVELS` by `@saasquatch/logger`.
+- **Breaking:** the internal `program-boilerplate` logger reads its level from
+  `PROGRAM_LOG_LEVEL` (default `info`) and throws on an unrecognized level.
+- Updated to `@saasquatch/logger` 4, `bson-objectid` 2 and TypeScript 7.
+- Tests now run on the native Node.js test runner; linting and formatting use oxlint and
+  oxfmt.
+
+### Removed
+
+- **Breaking:** removed `setLogLevel`.
+- Removed the unused `winston`, `typedoc`, `ts-node` and `source-map` dependencies.
+
+### Fixed
+
+- `safeJsonata` now logs the underlying JSONata error message instead of
+  `[object Object]`.
+
 ## [3.7.4] - 2024-01-05
 
 ### Changed

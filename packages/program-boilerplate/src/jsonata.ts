@@ -54,6 +54,19 @@ export function timeboxExpression(
   });
 }
 
+// JSONata and timeboxExpression throw plain objects, not Error instances
+function errorMessage(e: unknown): string {
+  if (
+    typeof e === "object" &&
+    e !== null &&
+    "message" in e &&
+    typeof e.message === "string"
+  ) {
+    return e.message;
+  }
+  return String(e);
+}
+
 /**
  * @deprecated Use timeboxedJsonata instead
  */
@@ -64,8 +77,7 @@ export function safeJsonata(expression: string, inputData: any): any {
     return jsonataQuery.evaluate(inputData);
   } catch (e) {
     boilerplateLogger().warn(
-      // oxlint-disable-next-line typescript/restrict-template-expressions
-      `Failed to evaluate JSONata expression: ${e instanceof Error ? e.message : `${e}`}`,
+      `Failed to evaluate JSONata expression: ${errorMessage(e)}`,
     );
     return undefined;
   }
