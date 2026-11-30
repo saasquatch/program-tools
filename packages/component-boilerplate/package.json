@@ -40,7 +40,7 @@
     "test": "vitest run",
     "test-watch": "vitest",
     "prepack": "npm run build",
-    "sync-canned-schema": "node scripts/sync-canned-schema.js",
+    "sync-canned-schema": "node scripts/sync-canned-schema.cjs",
     "changeset": "changeset",
     "version": "changeset version && npm install --package-lock-only --ignore-scripts --allow-git=none",
     "release": "changeset publish --no-git-tag",
