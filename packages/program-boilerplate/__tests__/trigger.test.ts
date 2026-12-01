@@ -311,6 +311,24 @@ describe("triggerProgram", () => {
         code: 500,
       });
     });
+
+    test("PROGRAM_VALIDATION ignores keys inherited from Object.prototype", () => {
+      const result = triggerProgram(
+        {
+          ...testBody,
+          validationRequests: [
+            { key: "toString", queryResult: {} },
+            { key: "constructor", queryResult: {} },
+            { key: "__proto__", queryResult: {} },
+          ],
+        },
+        { PROGRAM_VALIDATION: {} },
+      );
+      assert.deepStrictEqual(result, {
+        json: { validationResults: [] },
+        code: 200,
+      });
+    });
   });
 
   describe("body has messageType PROGRAM_TRIGGER_VARIABLES_SCHEMA_REQUEST", () => {

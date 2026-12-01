@@ -177,11 +177,14 @@ function handleProgramValidation(
   try {
     body.validationRequests.forEach((r) => {
       const validationHandlers = program["PROGRAM_VALIDATION"];
-      const requirementHandler = validationHandlers
-        ? validationHandlers[r.key]
-        : undefined;
+      // r.key comes from the request body, so only call the program's own
+      // handlers and never anything inherited from Object.prototype
+      const requirementHandler =
+        validationHandlers && Object.hasOwn(validationHandlers, r.key)
+          ? validationHandlers[r.key]
+          : undefined;
 
-      if (requirementHandler) {
+      if (typeof requirementHandler === "function") {
         results.push({
           key: r.key,
           results: requirementHandler(r.queryResult, body.program, body.time),
