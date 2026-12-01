@@ -25,6 +25,7 @@ import {
   UserQuery,
 } from "../data";
 import { TAX_FORM_UPDATED_EVENT_KEY } from "../eventKeys";
+import { getParticipantEmail } from "../utils";
 import { BankingInfoForm } from "./sqm-banking-info-form";
 import { BankingInfoFormViewProps } from "./sqm-banking-info-form-view";
 
@@ -672,9 +673,7 @@ export function useBankingInfoForm(
       bankCountry: formState.bankCountry,
       countrySearch,
       email: userData?.user?.email,
-      partnerEmail: userData?.user?.managedIdentity?.emailVerified
-        ? userData.user.managedIdentity.email
-        : userData?.user?.email,
+      partnerEmail: getParticipantEmail(userData?.user),
       showModal,
     },
     refs: {
