@@ -400,7 +400,11 @@ export function useIndirectTaxForm(props: IndirectTaxForm) {
       isPartnerLegacy:
         !!userData?.user?.impactConnection?.publisher &&
         userData?.user?.impactConnection?.connectionStatus !== "STARTED",
-      email: userForm?.email || userData?.user?.email,
+      email:
+        userForm?.email ||
+        (userData?.user?.managedIdentity?.emailVerified
+          ? userData.user.managedIdentity.email
+          : userData?.user?.email),
       loadingError: !!userError?.message,
       formState: {
         checked: option,

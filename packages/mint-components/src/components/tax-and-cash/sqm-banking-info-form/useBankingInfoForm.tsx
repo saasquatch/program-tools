@@ -672,6 +672,9 @@ export function useBankingInfoForm(
       bankCountry: formState.bankCountry,
       countrySearch,
       email: userData?.user?.email,
+      partnerEmail: userData?.user?.managedIdentity?.emailVerified
+        ? userData.user.managedIdentity.email
+        : userData?.user?.email,
       showModal,
     },
     refs: {

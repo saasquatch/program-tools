@@ -47,6 +47,7 @@ export interface BankingInfoFormViewProps {
     bankCountry?: string;
     countrySearch?: string;
     email?: string;
+    partnerEmail?: string;
     showModal: boolean;
   };
   slots?: {
@@ -423,7 +424,7 @@ export const BankingInfoFormView = (props: BankingInfoFormViewProps) => {
                   id: "isPartnerAlertHeader",
                   defaultMessage: text.isPartnerAlertHeader,
                 },
-                { emailAddress: states.email || "" },
+                { emailAddress: states.partnerEmail || "" },
               )}
             </p>
             <p>
@@ -433,7 +434,7 @@ export const BankingInfoFormView = (props: BankingInfoFormViewProps) => {
                   defaultMessage: text.isPartnerAlertDescription,
                 },
                 {
-                  emailAddress: states.email || "",
+                  emailAddress: states.partnerEmail || "",
                   supportLink: (
                     <a
                       target="_blank"

@@ -232,6 +232,7 @@ const stepFourProps: StoryDemoData<BankingInfoFormViewProps> = {
     thresholds: [],
     loadingError: false,
     email: "test@example.com",
+    partnerEmail: "test@example.com",
     formState: {
       paymentMethodChecked: "toBankAccount",
     },
