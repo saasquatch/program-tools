@@ -128,7 +128,7 @@ async function triggerLiveProgram(
     typeof responseBody === "object" &&
     "error" in responseBody &&
     typeof responseBody.error === "string" &&
-    // program-boilerplate omits `message` when the thrown value has no stack
+    // program-boilerplate omits `message` when the thrown value has no message
     (!("message" in responseBody) || typeof responseBody.message === "string");
 
   if (!response.ok && !isProgramError) {
