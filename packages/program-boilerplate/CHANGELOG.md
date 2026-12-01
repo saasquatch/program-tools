@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- An error thrown by a requirement validation handler is now logged and returned as a
+  JSON `500` response, like trigger and introspection errors.
 - `safeJsonata` now logs the underlying JSONata error message instead of
   `[object Object]`.
 

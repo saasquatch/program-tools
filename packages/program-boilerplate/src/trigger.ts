@@ -174,20 +174,24 @@ function handleProgramValidation(
 ): ProgramTriggerResult {
   const results: ValidationResult[] = [];
 
-  body.validationRequests.forEach((r) => {
-    const validationHandlers = program["PROGRAM_VALIDATION"];
-    const requirementHandler = validationHandlers
-      ? validationHandlers[r.key]
-      : undefined;
+  try {
+    body.validationRequests.forEach((r) => {
+      const validationHandlers = program["PROGRAM_VALIDATION"];
+      const requirementHandler = validationHandlers
+        ? validationHandlers[r.key]
+        : undefined;
 
-    if (requirementHandler) {
-      // FIXME: should maybe add error handling
-      results.push({
-        key: r.key,
-        results: requirementHandler(r.queryResult, body.program, body.time),
-      });
-    }
-  });
+      if (requirementHandler) {
+        results.push({
+          key: r.key,
+          results: requirementHandler(r.queryResult, body.program, body.time),
+        });
+      }
+    });
+  } catch (e) {
+    const errorMes = handleTriggerError(body.messageType, e);
+    return { json: errorMes, code: 500 };
+  }
 
   return {
     json: { validationResults: results },

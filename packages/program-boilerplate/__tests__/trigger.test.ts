@@ -293,7 +293,24 @@ describe("triggerProgram", () => {
       });
     });
 
-    test.skip("PROGRAM_VALIDATION errors - NEEDS IMPLEMENTATION", () => {});
+    test("PROGRAM_VALIDATION errors", () => {
+      const spy = mock.fn<RequirementValidationHandler>(() => {
+        const error = new Error();
+        error.stack = undefined;
+        throw error;
+      });
+      const result = triggerProgram(testBody, {
+        PROGRAM_VALIDATION: { rule1: spy },
+      });
+      assert.strictEqual(spy.mock.callCount(), 1);
+      assert.deepStrictEqual(result, {
+        json: {
+          error: "An error occurred in a webtask (PROGRAM_VALIDATION)",
+          message: undefined,
+        },
+        code: 500,
+      });
+    });
   });
 
   describe("body has messageType PROGRAM_TRIGGER_VARIABLES_SCHEMA_REQUEST", () => {
