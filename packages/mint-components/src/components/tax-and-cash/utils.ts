@@ -1,6 +1,15 @@
 import { CountryCode, parsePhoneNumberFromString } from "libphonenumber-js";
 import { intl } from "../../global/global";
-import { ImpactPublisher, TaxDocumentType } from "./data";
+import { ImpactPublisher, TaxDocumentType, UserQuery } from "./data";
+
+/** Managed identity email once verified, else the profile email. */
+export function getParticipantEmail(
+  user: UserQuery["user"] | undefined,
+): string | undefined {
+  return user?.managedIdentity?.emailVerified
+    ? user.managedIdentity.email
+    : user?.email;
+}
 
 const IMPACT_APP_URL = "https://app.impact.com";
 

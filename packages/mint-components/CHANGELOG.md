@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.10
+
+### Patch Changes
+
+- [#576](https://github.com/saasquatch/program-tools/pull/576) [`99ff51a`](https://github.com/saasquatch/program-tools/commit/99ff51aaa9f5077f1a73235f71926d8a1ac79ebf) Thanks [@AndiLuo](https://github.com/AndiLuo)! - Tax-and-cash forms now show the "existing impact.com account" message as a transparent info message with friendlier default copy that includes the participant's email via `{emailAddress}`. The general form submission error now tells participants the problem is usually temporary and to try again in a few minutes.
+
 ## 2.5.9
 
 ### Patch Changes
