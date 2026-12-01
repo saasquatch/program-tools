@@ -328,6 +328,16 @@ export class TaxAndCashDashboard {
    */
   @Prop() beneficiaryNameInvalidDescription: string =
     "The account holder (beneficiary) name in your payment information does not match what was submitted in your tax form. Please review and update your payment information or tax form so that they match exactly and do not include any invalid characters. Your payouts are on hold until this is resolved.";
+  /**
+   * @uiName Beneficiary name invalid alert header (non-branded partners)
+   */
+  @Prop() beneficiaryNameInvalidNonBrandedHeader: string =
+    "Account holder name contains invalid characters";
+  /**
+   * @uiName Beneficiary name invalid alert description (non-branded partners)
+   */
+  @Prop() beneficiaryNameInvalidNonBrandedDescription: string =
+    "The account holder name in your payment information contains characters we can't accept. Go to impact.com to update it so it is valid and matches the name on your tax form. Your payouts are on hold until this is resolved.";
 
   /**
    * @uiName Beneficiary name mismatch alert header
@@ -339,6 +349,16 @@ export class TaxAndCashDashboard {
    */
   @Prop() beneficiaryNameMismatchDescription: string =
     "The account holder (beneficiary) name in your payment information does not match what was submitted in your tax form. Please review and update your payment information or tax form so that they match exactly and do not include any invalid characters. Your payouts are on hold until this is resolved.";
+  /**
+   * @uiName Beneficiary name mismatch alert header (non-branded partners)
+   */
+  @Prop() beneficiaryNameMismatchNonBrandedHeader: string =
+    "Account holder name doesn't match your tax form";
+  /**
+   * @uiName Beneficiary name mismatch alert description (non-branded partners)
+   */
+  @Prop() beneficiaryNameMismatchNonBrandedDescription: string =
+    "The account holder name in your payment information doesn't match the name on your tax form. Go to impact.com to update one or both so the names match exactly. Your payouts are on hold until this is resolved.";
 
   /**
    * @uiName Bank name mismatch alert header
@@ -350,6 +370,16 @@ export class TaxAndCashDashboard {
    */
   @Prop() bankTaxNameMismatchDescription: string =
     "The bank account (beneficiary) name in your payment information does not match what was submitted in your tax form. Please review and update your payment information or tax form so that they match exactly and do not include any invalid characters. Your payouts are on hold until this is resolved.";
+  /**
+   * @uiName Bank name mismatch alert header (non-branded partners)
+   */
+  @Prop() bankTaxNameMismatchNonBrandedHeader: string =
+    "Bank account name doesn't match your tax form";
+  /**
+   * @uiName Bank name mismatch alert description (non-branded partners)
+   */
+  @Prop() bankTaxNameMismatchNonBrandedDescription: string =
+    "The name on your bank account doesn't match the name on your tax form. Go to impact.com to update your payment information or your tax form so the two names match exactly. Your payouts are on hold until this is resolved.";
 
   /**
    * @uiName Withdrawal settings invalid alert header
@@ -361,6 +391,16 @@ export class TaxAndCashDashboard {
    */
   @Prop() withdrawalSettingsInvalidDescription: string =
     "There are missing fields or invalid characters in your payment information. Please review your information and make sure it is correct. Your payouts are on hold until this is resolved.";
+  /**
+   * @uiName Withdrawal settings invalid alert header (non-branded partners)
+   */
+  @Prop() withdrawalSettingsInvalidNonBrandedHeader: string =
+    "Payment information is incomplete or contains errors";
+  /**
+   * @uiName Withdrawal settings invalid alert description (non-branded partners)
+   */
+  @Prop() withdrawalSettingsInvalidNonBrandedDescription: string =
+    "Some required details in your payment information are missing or contain invalid characters. Go to impact.com to review and complete your information. Your payouts are on hold until this is resolved.";
 
   /**
    * @uiName Payment returned alert header
@@ -371,6 +411,11 @@ export class TaxAndCashDashboard {
    */
   @Prop() paymentReturnedDescription: string =
     "Our recent payment attempt for your earnings was unsuccessful. Please review your payment information and make sure it is correct.";
+  /**
+   * @uiName Payment returned alert description (non-branded partners)
+   */
+  @Prop() paymentReturnedNonBrandedDescription: string =
+    "Your most recent payment for your earnings was returned. Go to impact.com to check that your payment information is correct and up to date.";
 
   /**
    * @uiName Terms and Conditions text

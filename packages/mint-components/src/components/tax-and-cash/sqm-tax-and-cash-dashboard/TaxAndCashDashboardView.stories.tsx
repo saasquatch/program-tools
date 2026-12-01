@@ -112,6 +112,24 @@ const defaultText: TaxAndCashDashboardProps["text"] = {
   paymentReturnedHeader: "Payout unsuccessful",
   paymentReturnedDescription:
     "Our recent payment attempt for your earnings was unsuccessful. Please review your payment information and make sure it is correct.",
+  beneficiaryNameInvalidNonBrandedHeader:
+    "Account holder name contains invalid characters",
+  beneficiaryNameInvalidNonBrandedDescription:
+    "The account holder name in your payment information contains characters we can't accept. Go to impact.com to update it so it is valid and matches the name on your tax form. Your payouts are on hold until this is resolved.",
+  beneficiaryNameMismatchNonBrandedHeader:
+    "Account holder name doesn't match your tax form",
+  beneficiaryNameMismatchNonBrandedDescription:
+    "The account holder name in your payment information doesn't match the name on your tax form. Go to impact.com to update one or both so the names match exactly. Your payouts are on hold until this is resolved.",
+  bankTaxNameMismatchNonBrandedHeader:
+    "Bank account name doesn't match your tax form",
+  bankTaxNameMismatchNonBrandedDescription:
+    "The name on your bank account doesn't match the name on your tax form. Go to impact.com to update your payment information or your tax form so the two names match exactly. Your payouts are on hold until this is resolved.",
+  withdrawalSettingsInvalidNonBrandedHeader:
+    "Payment information is incomplete or contains errors",
+  withdrawalSettingsInvalidNonBrandedDescription:
+    "Some required details in your payment information are missing or contain invalid characters. Go to impact.com to review and complete your information. Your payouts are on hold until this is resolved.",
+  paymentReturnedNonBrandedDescription:
+    "Your most recent payment for your earnings was returned. Go to impact.com to check that your payment information is correct and up to date.",
   termsAndConditions: "Terms and Conditions",
   error: {
     generalTitle: "There was a problem submitting your information",
@@ -277,6 +295,71 @@ export const WithdrawalSettingsInvalid = () => (
 export const PaymentReturned = () => (
   <TaxAndCashDashboardView
     states={{ ...baseStates, payoutStatus: "PAYMENT_RETURNED" }}
+    text={defaultText}
+    callbacks={defaultCallbacks}
+    slots={defaultSlots}
+  />
+);
+
+export const BeneficiaryNameInvalidNonBranded = () => (
+  <TaxAndCashDashboardView
+    states={{
+      ...baseStates,
+      payoutStatus: "BENEFICIARY_NAME_INVALID",
+      canEditPayoutInfo: false,
+    }}
+    text={defaultText}
+    callbacks={defaultCallbacks}
+    slots={defaultSlots}
+  />
+);
+
+export const BeneficiaryNameMismatchNonBranded = () => (
+  <TaxAndCashDashboardView
+    states={{
+      ...baseStates,
+      payoutStatus: "BENEFICIARY_NAME_MISMATCH",
+      canEditPayoutInfo: false,
+    }}
+    text={defaultText}
+    callbacks={defaultCallbacks}
+    slots={defaultSlots}
+  />
+);
+
+export const BankTaxNameMismatchNonBranded = () => (
+  <TaxAndCashDashboardView
+    states={{
+      ...baseStates,
+      payoutStatus: "BANK_TAX_NAME_MISMATCH",
+      canEditPayoutInfo: false,
+    }}
+    text={defaultText}
+    callbacks={defaultCallbacks}
+    slots={defaultSlots}
+  />
+);
+
+export const WithdrawalSettingsInvalidNonBranded = () => (
+  <TaxAndCashDashboardView
+    states={{
+      ...baseStates,
+      payoutStatus: "WITHDRAWAL_SETTINGS_INVALID",
+      canEditPayoutInfo: false,
+    }}
+    text={defaultText}
+    callbacks={defaultCallbacks}
+    slots={defaultSlots}
+  />
+);
+
+export const PaymentReturnedNonBranded = () => (
+  <TaxAndCashDashboardView
+    states={{
+      ...baseStates,
+      payoutStatus: "PAYMENT_RETURNED",
+      canEditPayoutInfo: false,
+    }}
     text={defaultText}
     callbacks={defaultCallbacks}
     slots={defaultSlots}

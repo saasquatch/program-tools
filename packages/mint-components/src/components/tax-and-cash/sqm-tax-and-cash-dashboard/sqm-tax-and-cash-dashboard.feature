@@ -131,6 +131,28 @@ Feature: Tax And Cash Dashboard
       | PAYMENT_RETURNED            | red    | Edit payout information                      | Payout unsuccessful                                   | Our recent payment attempt for your earnings was unsuccessful. Please review your payment information and make sure it is correct.                                                                                                                                                                         |
 
   @motivating
+  Scenario Outline: Partners who did not sign up through the brand are sent to impact.com to fix their payment information
+    # Only branded signups can edit their payment information in the widget
+    Given a user whose publisher has brandedSignup false
+    And a user has <holdReason> included in their holdReasons
+    And they complete the payout and tax form flow
+    Then a <color> banner appears
+    And the alert has <buttons>
+    And the alert has heading <heading>
+    And the alert has description <description>
+    When they click "Edit payout information"
+    Then app.impact.com opens in a new tab
+    And the "Edit payout information" button is not shown under the banking information section
+
+    Examples:
+      | holdReason                  | color  | buttons                                      | heading                                              | description                                                                                                                                                                                                                   |
+      | BENEFICIARY_NAME_INVALID    | yellow | Edit payout information, Submit new tax form | Account holder name contains invalid characters      | The account holder name in your payment information contains characters we can't accept. Go to impact.com to update it so it is valid and matches the name on your tax form. Your payouts are on hold until this is resolved. |
+      | BENEFICIARY_NAME_MISMATCH   | yellow | Edit payout information, Submit new tax form | Account holder name doesn't match your tax form      | The account holder name in your payment information doesn't match the name on your tax form. Go to impact.com to update one or both so the names match exactly. Your payouts are on hold until this is resolved.              |
+      | BANK_TAX_NAME_MISMATCH      | yellow | Edit payout information, Submit new tax form | Bank account name doesn't match your tax form        | The name on your bank account doesn't match the name on your tax form. Go to impact.com to update your payment information or your tax form so the two names match exactly. Your payouts are on hold until this is resolved.  |
+      | WITHDRAWAL_SETTINGS_INVALID | yellow | Edit payout information                      | Payment information is incomplete or contains errors | Some required details in your payment information are missing or contain invalid characters. Go to impact.com to review and complete your information. Your payouts are on hold until this is resolved.                       |
+      | PAYMENT_RETURNED            | red    | Edit payout information                      | Payout unsuccessful                                  | Your most recent payment for your earnings was returned. Go to impact.com to check that your payment information is correct and up to date.                                                                                   |
+
+  @motivating
   Scenario: An Info Alert is displayed when the balance is under the payout minimum
     Given a participant with a payment threshold of "50.00" and a currency of "USD"
     And a payout balance of "10.00"

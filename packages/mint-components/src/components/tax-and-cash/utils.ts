@@ -2,6 +2,67 @@ import { CountryCode, parsePhoneNumberFromString } from "libphonenumber-js";
 import { intl } from "../../global/global";
 import { ImpactPublisher, TaxDocumentType } from "./data";
 
+const IMPACT_APP_URL = "https://app.impact.com";
+
+type PaymentInfoAlertText = {
+  beneficiaryNameInvalidHeader: string;
+  beneficiaryNameInvalidDescription: string;
+  beneficiaryNameInvalidNonBrandedHeader: string;
+  beneficiaryNameInvalidNonBrandedDescription: string;
+  beneficiaryNameMismatchHeader: string;
+  beneficiaryNameMismatchDescription: string;
+  beneficiaryNameMismatchNonBrandedHeader: string;
+  beneficiaryNameMismatchNonBrandedDescription: string;
+  bankTaxNameMismatchHeader: string;
+  bankTaxNameMismatchDescription: string;
+  bankTaxNameMismatchNonBrandedHeader: string;
+  bankTaxNameMismatchNonBrandedDescription: string;
+  withdrawalSettingsInvalidHeader: string;
+  withdrawalSettingsInvalidDescription: string;
+  withdrawalSettingsInvalidNonBrandedHeader: string;
+  withdrawalSettingsInvalidNonBrandedDescription: string;
+  paymentReturnedDescription: string;
+  paymentReturnedNonBrandedDescription: string;
+};
+
+/**
+ * Non-branded partners manage their payment information on impact.com, so
+ * their payment information alerts use copy that points them there.
+ */
+export function withPaymentInfoAlertCopy<T extends PaymentInfoAlertText>(
+  text: T,
+  canEditPayoutInfo: boolean | undefined,
+): T {
+  if (canEditPayoutInfo !== false) return text;
+
+  return {
+    ...text,
+    beneficiaryNameInvalidHeader: text.beneficiaryNameInvalidNonBrandedHeader,
+    beneficiaryNameInvalidDescription:
+      text.beneficiaryNameInvalidNonBrandedDescription,
+    beneficiaryNameMismatchHeader: text.beneficiaryNameMismatchNonBrandedHeader,
+    beneficiaryNameMismatchDescription:
+      text.beneficiaryNameMismatchNonBrandedDescription,
+    bankTaxNameMismatchHeader: text.bankTaxNameMismatchNonBrandedHeader,
+    bankTaxNameMismatchDescription:
+      text.bankTaxNameMismatchNonBrandedDescription,
+    withdrawalSettingsInvalidHeader:
+      text.withdrawalSettingsInvalidNonBrandedHeader,
+    withdrawalSettingsInvalidDescription:
+      text.withdrawalSettingsInvalidNonBrandedDescription,
+    paymentReturnedDescription: text.paymentReturnedNonBrandedDescription,
+  };
+}
+
+export function getEditPayoutInfoButtonProps(
+  canEditPayoutInfo: boolean | undefined,
+  onClick: () => void,
+) {
+  return canEditPayoutInfo === false
+    ? { href: IMPACT_APP_URL, target: "_blank" as const }
+    : { onClick };
+}
+
 /**
  * Normalize user input to the domestic form Impact stores: digits only,
  * with the country dial code and trunk-zero prefix removed.

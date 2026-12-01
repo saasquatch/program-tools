@@ -2943,6 +2943,14 @@ export namespace Components {
          */
         "bankTaxNameMismatchHeader": string;
         /**
+          * @uiName Bank name mismatch alert description (non-branded partners)
+         */
+        "bankTaxNameMismatchNonBrandedDescription": string;
+        /**
+          * @uiName Bank name mismatch alert header (non-branded partners)
+         */
+        "bankTaxNameMismatchNonBrandedHeader": string;
+        /**
           * @uiName Beneficiary name invalid description
          */
         "beneficiaryNameInvalidDescription": string;
@@ -2951,6 +2959,14 @@ export namespace Components {
          */
         "beneficiaryNameInvalidHeader": string;
         /**
+          * @uiName Beneficiary name invalid alert description (non-branded partners)
+         */
+        "beneficiaryNameInvalidNonBrandedDescription": string;
+        /**
+          * @uiName Beneficiary name invalid alert header (non-branded partners)
+         */
+        "beneficiaryNameInvalidNonBrandedHeader": string;
+        /**
           * @uiName Beneficiary name mismatch alert description
          */
         "beneficiaryNameMismatchDescription": string;
@@ -2958,6 +2974,14 @@ export namespace Components {
           * @uiName Beneficiary name mismatch alert header
          */
         "beneficiaryNameMismatchHeader": string;
+        /**
+          * @uiName Beneficiary name mismatch alert description (non-branded partners)
+         */
+        "beneficiaryNameMismatchNonBrandedDescription": string;
+        /**
+          * @uiName Beneficiary name mismatch alert header (non-branded partners)
+         */
+        "beneficiaryNameMismatchNonBrandedHeader": string;
         /**
           * @uiName Cash & Payouts Microsite Page (only set if alert is used in a microsite)
          */
@@ -3019,6 +3043,10 @@ export namespace Components {
           * @uiName Payment returned alert header
          */
         "paymentReturnedHeader": string;
+        /**
+          * @uiName Payment returned alert description (non-branded partners)
+         */
+        "paymentReturnedNonBrandedDescription": string;
         /**
           * @undocumented 
           * @componentState { "title": "Payout Info Required", "props": { "states": { "status": "INFORMATION_REQUIRED" } }, "dependencies": ["sqm-payout-status-alert"] }
@@ -3091,6 +3119,14 @@ export namespace Components {
           * @uiName Withdrawal settings invalid alert header
          */
         "withdrawalSettingsInvalidHeader": string;
+        /**
+          * @uiName Withdrawal settings invalid alert description (non-branded partners)
+         */
+        "withdrawalSettingsInvalidNonBrandedDescription": string;
+        /**
+          * @uiName Withdrawal settings invalid alert header (non-branded partners)
+         */
+        "withdrawalSettingsInvalidNonBrandedHeader": string;
     }
     /**
      * @uiName Popup Container
@@ -6602,6 +6638,14 @@ export namespace Components {
          */
         "dashboard_bankNameMismatchHeader": string;
         /**
+          * @uiName Bank name mismatch alert description (non-branded partners)
+         */
+        "dashboard_bankTaxNameMismatchNonBrandedDescription": string;
+        /**
+          * @uiName Bank name mismatch alert header (non-branded partners)
+         */
+        "dashboard_bankTaxNameMismatchNonBrandedHeader": string;
+        /**
           * @uiName Payout information section header
           * @uiGroup Dashboard Properties
          */
@@ -6615,6 +6659,14 @@ export namespace Components {
          */
         "dashboard_beneficiaryNameInvalidHeader": string;
         /**
+          * @uiName Beneficiary name invalid alert description (non-branded partners)
+         */
+        "dashboard_beneficiaryNameInvalidNonBrandedDescription": string;
+        /**
+          * @uiName Beneficiary name invalid alert header (non-branded partners)
+         */
+        "dashboard_beneficiaryNameInvalidNonBrandedHeader": string;
+        /**
           * @uiName Beneficiary name mismatch alert description
          */
         "dashboard_beneficiaryNameMismatchDescription": string;
@@ -6622,6 +6674,14 @@ export namespace Components {
           * @uiName Beneficiary name mismatch alert header
          */
         "dashboard_beneficiaryNameMismatchHeader": string;
+        /**
+          * @uiName Beneficiary name mismatch alert description (non-branded partners)
+         */
+        "dashboard_beneficiaryNameMismatchNonBrandedDescription": string;
+        /**
+          * @uiName Beneficiary name mismatch alert header (non-branded partners)
+         */
+        "dashboard_beneficiaryNameMismatchNonBrandedHeader": string;
         /**
           * Part of the Invoice table displayed at the bottom of the page.
           * @uiName Date column title
@@ -6763,6 +6823,10 @@ export namespace Components {
           * @uiName Payment returned alert header
          */
         "dashboard_paymentReturnedHeader": string;
+        /**
+          * @uiName Payment returned alert description (non-branded partners)
+         */
+        "dashboard_paymentReturnedNonBrandedDescription": string;
         /**
           * Displayed under the payout details card.
           * @uiName Payout from impact text
@@ -6975,6 +7039,14 @@ export namespace Components {
           * @uiName Withdrawal settings invalid alert header
          */
         "dashboard_withdrawalSettingsInvalidHeader": string;
+        /**
+          * @uiName Withdrawal settings invalid alert description (non-branded partners)
+         */
+        "dashboard_withdrawalSettingsInvalidNonBrandedDescription": string;
+        /**
+          * @uiName Withdrawal settings invalid alert header (non-branded partners)
+         */
+        "dashboard_withdrawalSettingsInvalidNonBrandedHeader": string;
         /**
           * @undocumented
          */
@@ -7667,6 +7739,14 @@ export namespace Components {
          */
         "bankTaxNameMismatchHeader": string;
         /**
+          * @uiName Bank name mismatch alert description (non-branded partners)
+         */
+        "bankTaxNameMismatchNonBrandedDescription": string;
+        /**
+          * @uiName Bank name mismatch alert header (non-branded partners)
+         */
+        "bankTaxNameMismatchNonBrandedHeader": string;
+        /**
           * @uiName Payout information section header
          */
         "bankingInformationSectionHeader": string;
@@ -7679,6 +7759,14 @@ export namespace Components {
          */
         "beneficiaryNameInvalidHeader": string;
         /**
+          * @uiName Beneficiary name invalid alert description (non-branded partners)
+         */
+        "beneficiaryNameInvalidNonBrandedDescription": string;
+        /**
+          * @uiName Beneficiary name invalid alert header (non-branded partners)
+         */
+        "beneficiaryNameInvalidNonBrandedHeader": string;
+        /**
           * @uiName Beneficiary name mismatch alert description
          */
         "beneficiaryNameMismatchDescription": string;
@@ -7686,6 +7774,14 @@ export namespace Components {
           * @uiName Beneficiary name mismatch alert header
          */
         "beneficiaryNameMismatchHeader": string;
+        /**
+          * @uiName Beneficiary name mismatch alert description (non-branded partners)
+         */
+        "beneficiaryNameMismatchNonBrandedDescription": string;
+        /**
+          * @uiName Beneficiary name mismatch alert header (non-branded partners)
+         */
+        "beneficiaryNameMismatchNonBrandedHeader": string;
         /**
           * @uiName Cancel button label
          */
@@ -7832,6 +7928,10 @@ export namespace Components {
           * @uiName Payment returned alert header
          */
         "paymentReturnedHeader": string;
+        /**
+          * @uiName Payment returned alert description (non-branded partners)
+         */
+        "paymentReturnedNonBrandedDescription": string;
         /**
           * Displayed under the payout details card.
           * @uiName Payout from impact text
@@ -8015,6 +8115,14 @@ export namespace Components {
           * @uiName Withdrawal settings invalid alert header
          */
         "withdrawalSettingsInvalidHeader": string;
+        /**
+          * @uiName Withdrawal settings invalid alert description (non-branded partners)
+         */
+        "withdrawalSettingsInvalidNonBrandedDescription": string;
+        /**
+          * @uiName Withdrawal settings invalid alert header (non-branded partners)
+         */
+        "withdrawalSettingsInvalidNonBrandedHeader": string;
     }
     /**
      * @uiName Text
@@ -13321,6 +13429,14 @@ declare namespace LocalJSX {
          */
         "bankTaxNameMismatchHeader"?: string;
         /**
+          * @uiName Bank name mismatch alert description (non-branded partners)
+         */
+        "bankTaxNameMismatchNonBrandedDescription"?: string;
+        /**
+          * @uiName Bank name mismatch alert header (non-branded partners)
+         */
+        "bankTaxNameMismatchNonBrandedHeader"?: string;
+        /**
           * @uiName Beneficiary name invalid description
          */
         "beneficiaryNameInvalidDescription"?: string;
@@ -13329,6 +13445,14 @@ declare namespace LocalJSX {
          */
         "beneficiaryNameInvalidHeader"?: string;
         /**
+          * @uiName Beneficiary name invalid alert description (non-branded partners)
+         */
+        "beneficiaryNameInvalidNonBrandedDescription"?: string;
+        /**
+          * @uiName Beneficiary name invalid alert header (non-branded partners)
+         */
+        "beneficiaryNameInvalidNonBrandedHeader"?: string;
+        /**
           * @uiName Beneficiary name mismatch alert description
          */
         "beneficiaryNameMismatchDescription"?: string;
@@ -13336,6 +13460,14 @@ declare namespace LocalJSX {
           * @uiName Beneficiary name mismatch alert header
          */
         "beneficiaryNameMismatchHeader"?: string;
+        /**
+          * @uiName Beneficiary name mismatch alert description (non-branded partners)
+         */
+        "beneficiaryNameMismatchNonBrandedDescription"?: string;
+        /**
+          * @uiName Beneficiary name mismatch alert header (non-branded partners)
+         */
+        "beneficiaryNameMismatchNonBrandedHeader"?: string;
         /**
           * @uiName Cash & Payouts Microsite Page (only set if alert is used in a microsite)
          */
@@ -13397,6 +13529,10 @@ declare namespace LocalJSX {
           * @uiName Payment returned alert header
          */
         "paymentReturnedHeader"?: string;
+        /**
+          * @uiName Payment returned alert description (non-branded partners)
+         */
+        "paymentReturnedNonBrandedDescription"?: string;
         /**
           * @undocumented 
           * @componentState { "title": "Payout Info Required", "props": { "states": { "status": "INFORMATION_REQUIRED" } }, "dependencies": ["sqm-payout-status-alert"] }
@@ -13469,6 +13605,14 @@ declare namespace LocalJSX {
           * @uiName Withdrawal settings invalid alert header
          */
         "withdrawalSettingsInvalidHeader"?: string;
+        /**
+          * @uiName Withdrawal settings invalid alert description (non-branded partners)
+         */
+        "withdrawalSettingsInvalidNonBrandedDescription"?: string;
+        /**
+          * @uiName Withdrawal settings invalid alert header (non-branded partners)
+         */
+        "withdrawalSettingsInvalidNonBrandedHeader"?: string;
     }
     /**
      * @uiName Popup Container
@@ -16956,6 +17100,14 @@ declare namespace LocalJSX {
          */
         "dashboard_bankNameMismatchHeader"?: string;
         /**
+          * @uiName Bank name mismatch alert description (non-branded partners)
+         */
+        "dashboard_bankTaxNameMismatchNonBrandedDescription"?: string;
+        /**
+          * @uiName Bank name mismatch alert header (non-branded partners)
+         */
+        "dashboard_bankTaxNameMismatchNonBrandedHeader"?: string;
+        /**
           * @uiName Payout information section header
           * @uiGroup Dashboard Properties
          */
@@ -16969,6 +17121,14 @@ declare namespace LocalJSX {
          */
         "dashboard_beneficiaryNameInvalidHeader"?: string;
         /**
+          * @uiName Beneficiary name invalid alert description (non-branded partners)
+         */
+        "dashboard_beneficiaryNameInvalidNonBrandedDescription"?: string;
+        /**
+          * @uiName Beneficiary name invalid alert header (non-branded partners)
+         */
+        "dashboard_beneficiaryNameInvalidNonBrandedHeader"?: string;
+        /**
           * @uiName Beneficiary name mismatch alert description
          */
         "dashboard_beneficiaryNameMismatchDescription"?: string;
@@ -16976,6 +17136,14 @@ declare namespace LocalJSX {
           * @uiName Beneficiary name mismatch alert header
          */
         "dashboard_beneficiaryNameMismatchHeader"?: string;
+        /**
+          * @uiName Beneficiary name mismatch alert description (non-branded partners)
+         */
+        "dashboard_beneficiaryNameMismatchNonBrandedDescription"?: string;
+        /**
+          * @uiName Beneficiary name mismatch alert header (non-branded partners)
+         */
+        "dashboard_beneficiaryNameMismatchNonBrandedHeader"?: string;
         /**
           * Part of the Invoice table displayed at the bottom of the page.
           * @uiName Date column title
@@ -17117,6 +17285,10 @@ declare namespace LocalJSX {
           * @uiName Payment returned alert header
          */
         "dashboard_paymentReturnedHeader"?: string;
+        /**
+          * @uiName Payment returned alert description (non-branded partners)
+         */
+        "dashboard_paymentReturnedNonBrandedDescription"?: string;
         /**
           * Displayed under the payout details card.
           * @uiName Payout from impact text
@@ -17329,6 +17501,14 @@ declare namespace LocalJSX {
           * @uiName Withdrawal settings invalid alert header
          */
         "dashboard_withdrawalSettingsInvalidHeader"?: string;
+        /**
+          * @uiName Withdrawal settings invalid alert description (non-branded partners)
+         */
+        "dashboard_withdrawalSettingsInvalidNonBrandedDescription"?: string;
+        /**
+          * @uiName Withdrawal settings invalid alert header (non-branded partners)
+         */
+        "dashboard_withdrawalSettingsInvalidNonBrandedHeader"?: string;
         /**
           * @undocumented
          */
@@ -18021,6 +18201,14 @@ declare namespace LocalJSX {
          */
         "bankTaxNameMismatchHeader"?: string;
         /**
+          * @uiName Bank name mismatch alert description (non-branded partners)
+         */
+        "bankTaxNameMismatchNonBrandedDescription"?: string;
+        /**
+          * @uiName Bank name mismatch alert header (non-branded partners)
+         */
+        "bankTaxNameMismatchNonBrandedHeader"?: string;
+        /**
           * @uiName Payout information section header
          */
         "bankingInformationSectionHeader"?: string;
@@ -18033,6 +18221,14 @@ declare namespace LocalJSX {
          */
         "beneficiaryNameInvalidHeader"?: string;
         /**
+          * @uiName Beneficiary name invalid alert description (non-branded partners)
+         */
+        "beneficiaryNameInvalidNonBrandedDescription"?: string;
+        /**
+          * @uiName Beneficiary name invalid alert header (non-branded partners)
+         */
+        "beneficiaryNameInvalidNonBrandedHeader"?: string;
+        /**
           * @uiName Beneficiary name mismatch alert description
          */
         "beneficiaryNameMismatchDescription"?: string;
@@ -18040,6 +18236,14 @@ declare namespace LocalJSX {
           * @uiName Beneficiary name mismatch alert header
          */
         "beneficiaryNameMismatchHeader"?: string;
+        /**
+          * @uiName Beneficiary name mismatch alert description (non-branded partners)
+         */
+        "beneficiaryNameMismatchNonBrandedDescription"?: string;
+        /**
+          * @uiName Beneficiary name mismatch alert header (non-branded partners)
+         */
+        "beneficiaryNameMismatchNonBrandedHeader"?: string;
         /**
           * @uiName Cancel button label
          */
@@ -18186,6 +18390,10 @@ declare namespace LocalJSX {
           * @uiName Payment returned alert header
          */
         "paymentReturnedHeader"?: string;
+        /**
+          * @uiName Payment returned alert description (non-branded partners)
+         */
+        "paymentReturnedNonBrandedDescription"?: string;
         /**
           * Displayed under the payout details card.
           * @uiName Payout from impact text
@@ -18369,6 +18577,14 @@ declare namespace LocalJSX {
           * @uiName Withdrawal settings invalid alert header
          */
         "withdrawalSettingsInvalidHeader"?: string;
+        /**
+          * @uiName Withdrawal settings invalid alert description (non-branded partners)
+         */
+        "withdrawalSettingsInvalidNonBrandedDescription"?: string;
+        /**
+          * @uiName Withdrawal settings invalid alert header (non-branded partners)
+         */
+        "withdrawalSettingsInvalidNonBrandedHeader"?: string;
     }
     /**
      * @uiName Text

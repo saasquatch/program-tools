@@ -48,6 +48,7 @@ const GET_USER_STATUS = gql`
           publisher {
             id
             currency
+            brandedSignup
             currentTaxDocument {
               status
               type
@@ -84,6 +85,7 @@ export type UserStatusQuery = {
         ImpactPublisher,
         | "id"
         | "currency"
+        | "brandedSignup"
         | "payoutsAccount"
         | "withdrawalSettings"
         | "currentTaxDocument"
@@ -220,6 +222,8 @@ export function usePayoutStatus(props: PayoutStatusAlert) {
       status,
       error: !!errors,
       enforceUsTaxComplianceOption,
+      canEditPayoutInfo:
+        data?.user?.impactConnection?.publisher?.brandedSignup,
       belowPayoutThreshold: isBalanceUnderPayoutThreshold(
         data?.user?.impactConnection?.publisher,
       ),
