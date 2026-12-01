@@ -27,7 +27,12 @@ import {
   UserQuery,
 } from "../data";
 import { ADDRESS_REGIONS, AddressRegions } from "../subregions";
-import { objectIsFull, toDomesticNumber, validTaxDocument } from "../utils";
+import {
+  getParticipantEmail,
+  objectIsFull,
+  toDomesticNumber,
+  validTaxDocument,
+} from "../utils";
 import { TaxForm } from "./sqm-user-info-form";
 import { ImpactConnection } from "../../../saasquatch";
 import { TAX_FORM_UPDATED_EVENT_KEY } from "../eventKeys";
@@ -140,10 +145,7 @@ export function useUserInfoForm(props: TaxForm) {
     // If form already filled out, skip initialising it
     if (objectIsFull(userFormContext)) return;
 
-    // Prefer MI email if it was verified before this
-    const email = user.managedIdentity?.emailVerified
-      ? user.managedIdentity.email
-      : user.email;
+    const email = getParticipantEmail(user);
 
     if (user.impactConnection?.publisher && user.impactConnection?.user) {
       // Initialise with partner information
