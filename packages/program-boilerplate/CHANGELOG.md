@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tests now run on the native Node.js test runner; linting and formatting use oxlint and
   oxfmt.
 
+### Added
+
+- `convertedTotalAmountPostDiscountInMinorUnits` on the `UserEvent` type.
+
 ### Removed
 
 - **Breaking:** removed `setLogLevel`.
