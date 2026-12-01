@@ -96,9 +96,7 @@ describe("triggerProgram", () => {
 
     test("PROGRAM_INTROSPECTION errors", () => {
       const spy = mock.fn(() => {
-        const error = new Error();
-        error.stack = undefined;
-        throw error;
+        throw new Error("boom");
       });
       const spyingProgram = {
         PROGRAM_INTROSPECTION: spy,
@@ -113,7 +111,7 @@ describe("triggerProgram", () => {
       assert.deepStrictEqual(result, {
         json: {
           error: "An error occurred in a webtask (PROGRAM_INTROSPECTION)",
-          message: undefined,
+          message: "boom",
         },
         code: 500,
       });
@@ -180,9 +178,7 @@ describe("triggerProgram", () => {
 
     test("PROGRAM_TRIGGER errors", () => {
       const spy = mock.fn(() => {
-        const error = new Error();
-        error.stack = undefined;
-        throw error;
+        throw new Error("boom");
       });
       const spyingProgram = {
         AFTER_USER_EVENT_PROCESSED: spy,
@@ -191,7 +187,7 @@ describe("triggerProgram", () => {
       assert.deepStrictEqual(result, {
         json: {
           error: "An error occurred in a webtask (AFTER_USER_EVENT_PROCESSED)",
-          message: undefined,
+          message: "boom",
         },
         code: 500,
       });
@@ -295,9 +291,7 @@ describe("triggerProgram", () => {
 
     test("PROGRAM_VALIDATION errors", () => {
       const spy = mock.fn<RequirementValidationHandler>(() => {
-        const error = new Error();
-        error.stack = undefined;
-        throw error;
+        throw new Error("boom");
       });
       const result = triggerProgram(testBody, {
         PROGRAM_VALIDATION: { rule1: spy },
@@ -306,7 +300,7 @@ describe("triggerProgram", () => {
       assert.deepStrictEqual(result, {
         json: {
           error: "An error occurred in a webtask (PROGRAM_VALIDATION)",
-          message: undefined,
+          message: "boom",
         },
         code: 500,
       });

@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `info`. Valid levels are those exported as `LOG_LEVELS` by `@saasquatch/logger`.
 - **Breaking:** the internal `program-boilerplate` logger reads its level from
   `PROGRAM_LOG_LEVEL` (default `info`) and throws on an unrecognized level.
+- **Breaking:** error responses no longer include the stack trace. The `message` field now
+  holds the thrown error's message; the stack is logged only.
 - Updated to `@saasquatch/logger` 4, `bson-objectid` 2 and TypeScript 7.
 - Tests now run on the native Node.js test runner; linting and formatting use oxlint and
   oxfmt.

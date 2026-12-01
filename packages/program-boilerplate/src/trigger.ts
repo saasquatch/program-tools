@@ -10,23 +10,32 @@ import type {
   ValidationResult,
 } from "./types/rpc.ts";
 
+/**
+ * Logs an error thrown by a program handler and builds the response body.
+ * The stack trace is logged but never returned to the caller.
+ */
 function handleTriggerError(
   triggerType: string,
   e: unknown,
-): { error: string; message?: unknown } {
+): { error: string; message?: string } {
   const stack =
     typeof e === "object" && e !== null && "stack" in e ? e.stack : undefined;
 
-  const message =
-    typeof e === "object" && e !== null && "message" in e
-      ? e.message
-      : undefined;
+  let message: string | undefined;
+  if (typeof e === "string") {
+    message = e;
+  } else if (
+    typeof e === "object" &&
+    e !== null &&
+    "message" in e &&
+    typeof e.message === "string"
+  ) {
+    message = e.message;
+  }
 
   const errorMes = {
     error: `An error occurred in a webtask (${triggerType})`,
-    // consider not returning stack trace for security reasons
-    message:
-      typeof e === "object" && e !== null && "stack" in e ? e.stack : undefined,
+    message,
   };
 
   boilerplateLogger().error({
@@ -108,10 +117,14 @@ function handleProgramTrigger(
   const transaction = new Transaction({ body });
 
   const triggerType = body.activeTrigger.type;
-  const handleTrigger = program[triggerType];
+  // triggerType comes from the request body, so only call the program's own
+  // handlers and never anything inherited from Object.prototype
+  const handleTrigger = Object.hasOwn(program, triggerType)
+    ? program[triggerType]
+    : undefined;
 
   try {
-    if (handleTrigger) {
+    if (typeof handleTrigger === "function") {
       handleTrigger(transaction);
     }
 

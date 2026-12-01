@@ -45,9 +45,7 @@ describe("webtask express wrapper functionality", () => {
 
   const successSpy = mock.fn(() => newTemplate);
   const errorSpy = mock.fn(() => {
-    const error = new Error();
-    error.stack = "message";
-    throw error;
+    throw new Error("boom");
   });
 
   const testProgram = {
@@ -73,7 +71,7 @@ describe("webtask express wrapper functionality", () => {
         .send(testErrorBody);
       assert.deepStrictEqual(response.body, {
         error: "An error occurred in a webtask (AFTER_USER_EVENT_PROCESSED)",
-        message: "message",
+        message: "boom",
       });
       assert.deepStrictEqual(response.status, 500);
     });
