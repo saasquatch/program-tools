@@ -75,10 +75,10 @@ export type UserEvent = {
   dateProcessed?: number;
   convertedTotalAmountPostDiscount?: number | null;
   /**
-   * convertedTotalAmountPostDiscount in the minor unit of convertedCurrency
+   * convertedTotalAmountPostDiscount in the fractional unit of convertedCurrency
    * (e.g. cents for USD, yen for JPY). Not rounded.
    */
-  convertedTotalAmountPostDiscountInMinorUnits?: number | null;
+  convertedTotalAmountPostDiscountInCurrencyFractionalUnit?: number | null;
   convertedCurrency?: string;
 };
 
