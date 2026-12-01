@@ -34,7 +34,7 @@ import {
   INDIRECT_TAX_PROVINCES,
   INDIRECT_TAX_SPAIN_REGIONS,
 } from "../subregions";
-import { getCountryObj, validTaxDocument } from "../utils";
+import { getCountryObj, getParticipantEmail, validTaxDocument } from "../utils";
 import { IndirectTaxForm } from "./sqm-indirect-tax-form";
 
 export type ConnectPartnerResult = {
@@ -400,6 +400,7 @@ export function useIndirectTaxForm(props: IndirectTaxForm) {
       isPartnerLegacy:
         !!userData?.user?.impactConnection?.publisher &&
         userData?.user?.impactConnection?.connectionStatus !== "STARTED",
+      email: userForm?.email || getParticipantEmail(userData?.user),
       loadingError: !!userError?.message,
       formState: {
         checked: option,
