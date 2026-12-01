@@ -6632,11 +6632,11 @@ export namespace Components {
         /**
           * @uiName Bank name mismatch alert description
          */
-        "dashboard_bankNameMismatchDescription": string;
+        "dashboard_bankTaxNameMismatchDescription": string;
         /**
           * @uiName Bank name mismatch alert header
          */
-        "dashboard_bankNameMismatchHeader": string;
+        "dashboard_bankTaxNameMismatchHeaderr": string;
         /**
           * @uiName Bank name mismatch alert description (non-branded partners)
          */
@@ -17094,11 +17094,11 @@ declare namespace LocalJSX {
         /**
           * @uiName Bank name mismatch alert description
          */
-        "dashboard_bankNameMismatchDescription"?: string;
+        "dashboard_bankTaxNameMismatchDescription"?: string;
         /**
           * @uiName Bank name mismatch alert header
          */
-        "dashboard_bankNameMismatchHeader"?: string;
+        "dashboard_bankTaxNameMismatchHeaderr"?: string;
         /**
           * @uiName Bank name mismatch alert description (non-branded partners)
          */

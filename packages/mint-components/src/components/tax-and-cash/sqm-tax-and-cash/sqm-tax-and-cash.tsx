@@ -1148,12 +1148,12 @@ export class TaxAndCashMonolith {
   /**
    * @uiName Bank name mismatch alert header
    */
-  @Prop() dashboard_bankNameMismatchHeader: string =
+  @Prop() dashboard_bankTaxNameMismatchHeaderr: string =
     "Your payment information does not match your tax form";
   /**
    * @uiName Bank name mismatch alert description
    */
-  @Prop() dashboard_bankNameMismatchDescription: string =
+  @Prop() dashboard_bankTaxNameMismatchDescription: string =
     "The bank account (beneficiary) name in your payment information does not match what was submitted in your tax form. Please review and update your payment information or tax form so that they match exactly and do not include any invalid characters. Your payouts are on hold until this is resolved.";
   /**
    * @uiName Bank name mismatch alert header (non-branded partners)
