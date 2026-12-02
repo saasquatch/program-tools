@@ -74,6 +74,11 @@ export type UserEvent = {
   dateReceived?: number;
   dateProcessed?: number;
   convertedTotalAmountPostDiscount?: number | null;
+  /**
+   * convertedTotalAmountPostDiscount in the fractional unit of convertedCurrency
+   * (e.g. cents for USD, yen for JPY). Not rounded.
+   */
+  convertedTotalAmountPostDiscountInCurrencyFractionalUnit?: number | null;
   convertedCurrency?: string;
 };
 

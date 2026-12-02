@@ -1,5 +1,5 @@
 import jsonata from "jsonata";
-import { getLogger as ssqtLogger } from "@saasquatch/logger";
+import { boilerplateLogger } from "./logger.ts";
 
 const TIMEOUT = 5000;
 const MAXDEPTH = 1000;
@@ -15,7 +15,7 @@ const MAXDEPTH = 1000;
 export function timeboxExpression(
   expr: jsonata.Expression,
   timeout?: number,
-  maxDepth?: number
+  maxDepth?: number,
 ) {
   const startTime = Date.now();
   const actualTimeout = timeout ?? TIMEOUT;
@@ -54,18 +54,32 @@ export function timeboxExpression(
   });
 }
 
+// JSONata and timeboxExpression throw plain objects, not Error instances
+function errorMessage(e: unknown): string {
+  if (
+    typeof e === "object" &&
+    e !== null &&
+    "message" in e &&
+    typeof e.message === "string"
+  ) {
+    return e.message;
+  }
+  return String(e);
+}
+
 /**
  * @deprecated Use timeboxedJsonata instead
  */
-export function safeJsonata(expression: string, inputData: any) {
+export function safeJsonata(expression: string, inputData: any): any {
   try {
     const jsonataQuery = jsonata(expression);
     timeboxExpression(jsonataQuery);
     return jsonataQuery.evaluate(inputData);
   } catch (e) {
-    ssqtLogger("program-boilerplate").warn(
-      `Failed to evaluate JSONata expression: ${(e as any).message}`
+    boilerplateLogger().warn(
+      `Failed to evaluate JSONata expression: ${errorMessage(e)}`,
     );
+    return undefined;
   }
 }
 
@@ -73,7 +87,7 @@ export function timeboxedJsonata(
   expression: string,
   inputData: any,
   timeout?: number,
-  maxDepth?: number
+  maxDepth?: number,
 ): {
   success: boolean;
   result: any;
@@ -85,8 +99,8 @@ export function timeboxedJsonata(
     return { success: true, result };
   } catch (e) {
     if (e instanceof Error) {
-      ssqtLogger("program-boilerplate").warn(
-        `Failed to evaluate JSONata expression: ${e.message}`
+      boilerplateLogger().warn(
+        `Failed to evaluate JSONata expression: ${e.message}`,
       );
     }
     return { success: false, result: undefined };
