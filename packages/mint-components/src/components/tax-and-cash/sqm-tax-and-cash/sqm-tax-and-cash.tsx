@@ -1148,7 +1148,7 @@ export class TaxAndCashMonolith {
   /**
    * @uiName Bank name mismatch alert header
    */
-  @Prop() dashboard_bankTaxNameMismatchHeaderr: string =
+  @Prop() dashboard_bankTaxNameMismatchHeader: string =
     "Your payment information does not match your tax form";
   /**
    * @uiName Bank name mismatch alert description
