@@ -6631,18 +6631,24 @@ export namespace Components {
         "dashboard_balanceUnderThresholdHeader": string;
         /**
           * @uiName Bank name mismatch alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_bankTaxNameMismatchDescription": string;
         /**
           * @uiName Bank name mismatch alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_bankTaxNameMismatchHeader": string;
         /**
           * @uiName Bank name mismatch alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_bankTaxNameMismatchNonBrandedDescription": string;
         /**
           * @uiName Bank name mismatch alert header (non-branded partners)
+          * @uiGroup Dashboard Properties
          */
         "dashboard_bankTaxNameMismatchNonBrandedHeader": string;
         /**
@@ -6652,34 +6658,46 @@ export namespace Components {
         "dashboard_bankingInformationSectionHeader": string;
         /**
           * @uiName Beneficiary name invalid description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_beneficiaryNameInvalidDescription": string;
         /**
           * @uiName Beneficiary name invalid alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_beneficiaryNameInvalidHeader": string;
         /**
           * @uiName Beneficiary name invalid alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_beneficiaryNameInvalidNonBrandedDescription": string;
         /**
           * @uiName Beneficiary name invalid alert header (non-branded partners)
+          * @uiGroup Dashboard Properties
          */
         "dashboard_beneficiaryNameInvalidNonBrandedHeader": string;
         /**
           * @uiName Beneficiary name mismatch alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_beneficiaryNameMismatchDescription": string;
         /**
           * @uiName Beneficiary name mismatch alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_beneficiaryNameMismatchHeader": string;
         /**
           * @uiName Beneficiary name mismatch alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_beneficiaryNameMismatchNonBrandedDescription": string;
         /**
           * @uiName Beneficiary name mismatch alert header (non-branded partners)
+          * @uiGroup Dashboard Properties
          */
         "dashboard_beneficiaryNameMismatchNonBrandedHeader": string;
         /**
@@ -6809,22 +6827,30 @@ export namespace Components {
         "dashboard_notRegisteredForTax": string;
         /**
           * @uiName Payment on hold alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_paymentOnHoldDescription": string;
         /**
           * @uiName Payment on hold alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_paymentOnHoldHeader": string;
         /**
           * @uiName Payment returned alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_paymentReturnedDescription": string;
         /**
           * @uiName Payment returned alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_paymentReturnedHeader": string;
         /**
           * @uiName Payment returned alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_paymentReturnedNonBrandedDescription": string;
         /**
@@ -7033,18 +7059,24 @@ export namespace Components {
         "dashboard_w9RequiredHeader": string;
         /**
           * @uiName Withdrawal settings invalid alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_withdrawalSettingsInvalidDescription": string;
         /**
           * @uiName Withdrawal settings invalid alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_withdrawalSettingsInvalidHeader": string;
         /**
           * @uiName Withdrawal settings invalid alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_withdrawalSettingsInvalidNonBrandedDescription": string;
         /**
           * @uiName Withdrawal settings invalid alert header (non-branded partners)
+          * @uiGroup Dashboard Properties
          */
         "dashboard_withdrawalSettingsInvalidNonBrandedHeader": string;
         /**
@@ -17093,18 +17125,24 @@ declare namespace LocalJSX {
         "dashboard_balanceUnderThresholdHeader"?: string;
         /**
           * @uiName Bank name mismatch alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_bankTaxNameMismatchDescription"?: string;
         /**
           * @uiName Bank name mismatch alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_bankTaxNameMismatchHeader"?: string;
         /**
           * @uiName Bank name mismatch alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_bankTaxNameMismatchNonBrandedDescription"?: string;
         /**
           * @uiName Bank name mismatch alert header (non-branded partners)
+          * @uiGroup Dashboard Properties
          */
         "dashboard_bankTaxNameMismatchNonBrandedHeader"?: string;
         /**
@@ -17114,34 +17152,46 @@ declare namespace LocalJSX {
         "dashboard_bankingInformationSectionHeader"?: string;
         /**
           * @uiName Beneficiary name invalid description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_beneficiaryNameInvalidDescription"?: string;
         /**
           * @uiName Beneficiary name invalid alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_beneficiaryNameInvalidHeader"?: string;
         /**
           * @uiName Beneficiary name invalid alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_beneficiaryNameInvalidNonBrandedDescription"?: string;
         /**
           * @uiName Beneficiary name invalid alert header (non-branded partners)
+          * @uiGroup Dashboard Properties
          */
         "dashboard_beneficiaryNameInvalidNonBrandedHeader"?: string;
         /**
           * @uiName Beneficiary name mismatch alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_beneficiaryNameMismatchDescription"?: string;
         /**
           * @uiName Beneficiary name mismatch alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_beneficiaryNameMismatchHeader"?: string;
         /**
           * @uiName Beneficiary name mismatch alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_beneficiaryNameMismatchNonBrandedDescription"?: string;
         /**
           * @uiName Beneficiary name mismatch alert header (non-branded partners)
+          * @uiGroup Dashboard Properties
          */
         "dashboard_beneficiaryNameMismatchNonBrandedHeader"?: string;
         /**
@@ -17271,22 +17321,30 @@ declare namespace LocalJSX {
         "dashboard_notRegisteredForTax"?: string;
         /**
           * @uiName Payment on hold alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_paymentOnHoldDescription"?: string;
         /**
           * @uiName Payment on hold alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_paymentOnHoldHeader"?: string;
         /**
           * @uiName Payment returned alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_paymentReturnedDescription"?: string;
         /**
           * @uiName Payment returned alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_paymentReturnedHeader"?: string;
         /**
           * @uiName Payment returned alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_paymentReturnedNonBrandedDescription"?: string;
         /**
@@ -17495,18 +17553,24 @@ declare namespace LocalJSX {
         "dashboard_w9RequiredHeader"?: string;
         /**
           * @uiName Withdrawal settings invalid alert description
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_withdrawalSettingsInvalidDescription"?: string;
         /**
           * @uiName Withdrawal settings invalid alert header
+          * @uiGroup Dashboard Properties
          */
         "dashboard_withdrawalSettingsInvalidHeader"?: string;
         /**
           * @uiName Withdrawal settings invalid alert description (non-branded partners)
+          * @uiGroup Dashboard Properties
+          * @uiWidget textArea
          */
         "dashboard_withdrawalSettingsInvalidNonBrandedDescription"?: string;
         /**
           * @uiName Withdrawal settings invalid alert header (non-branded partners)
+          * @uiGroup Dashboard Properties
          */
         "dashboard_withdrawalSettingsInvalidNonBrandedHeader"?: string;
         /**
