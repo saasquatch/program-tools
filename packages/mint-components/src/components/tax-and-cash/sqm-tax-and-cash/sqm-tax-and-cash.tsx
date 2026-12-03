@@ -1094,68 +1094,145 @@ export class TaxAndCashMonolith {
 
   /**
    * @uiName Payment on hold alert header
+   * @uiGroup Dashboard Properties
    */
   @Prop() dashboard_paymentOnHoldHeader: string =
     "We are reviewing your new payout settings";
   /**
    * @uiName Payment on hold alert description
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
    */
   @Prop() dashboard_paymentOnHoldDescription: string =
     "Your payout is temporarily on hold while we review your new payment information, this process is usually resolved within 48 hours.";
 
   /**
    * @uiName Beneficiary name invalid alert header
+   * @uiGroup Dashboard Properties
    */
   @Prop() dashboard_beneficiaryNameInvalidHeader: string =
     "Your payment information does not match your tax form";
   /**
    * @uiName Beneficiary name invalid description
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
    */
   @Prop() dashboard_beneficiaryNameInvalidDescription: string =
     "The account holder (beneficiary) name in your payment information does not match what was submitted in your tax form. Please review and update your payment information or tax form so that they match exactly and do not include any invalid characters. Your payouts are on hold until this is resolved.";
+  /**
+   * @uiName Beneficiary name invalid alert header (non-branded partners)
+   * @uiGroup Dashboard Properties
+   */
+  @Prop() dashboard_beneficiaryNameInvalidNonBrandedHeader: string =
+    "Account holder name contains invalid characters";
+  /**
+   * @uiName Beneficiary name invalid alert description (non-branded partners)
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
+   */
+  @Prop() dashboard_beneficiaryNameInvalidNonBrandedDescription: string =
+    "The account holder name in your payment information contains characters we can't accept. Go to impact.com to update it so it is valid and matches the name on your tax form. Your payouts are on hold until this is resolved.";
 
   /**
    * @uiName Beneficiary name mismatch alert header
+   * @uiGroup Dashboard Properties
    */
   @Prop() dashboard_beneficiaryNameMismatchHeader: string =
     "Your payment information does not match your tax form";
   /**
    * @uiName Beneficiary name mismatch alert description
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
    */
   @Prop() dashboard_beneficiaryNameMismatchDescription: string =
     "The account holder (beneficiary) name in your payment information does not match what was submitted in your tax form. Please review and update your payment information or tax form so that they match exactly and do not include any invalid characters. Your payouts are on hold until this is resolved.";
+  /**
+   * @uiName Beneficiary name mismatch alert header (non-branded partners)
+   * @uiGroup Dashboard Properties
+   */
+  @Prop() dashboard_beneficiaryNameMismatchNonBrandedHeader: string =
+    "Account holder name doesn't match your tax form";
+  /**
+   * @uiName Beneficiary name mismatch alert description (non-branded partners)
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
+   */
+  @Prop() dashboard_beneficiaryNameMismatchNonBrandedDescription: string =
+    "The account holder name in your payment information doesn't match the name on your tax form. Go to impact.com to update one or both so the names match exactly. Your payouts are on hold until this is resolved.";
 
   /**
    * @uiName Bank name mismatch alert header
+   * @uiGroup Dashboard Properties
    */
-  @Prop() dashboard_bankNameMismatchHeader: string =
+  @Prop() dashboard_bankTaxNameMismatchHeader: string =
     "Your payment information does not match your tax form";
   /**
    * @uiName Bank name mismatch alert description
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
    */
-  @Prop() dashboard_bankNameMismatchDescription: string =
+  @Prop() dashboard_bankTaxNameMismatchDescription: string =
     "The bank account (beneficiary) name in your payment information does not match what was submitted in your tax form. Please review and update your payment information or tax form so that they match exactly and do not include any invalid characters. Your payouts are on hold until this is resolved.";
+  /**
+   * @uiName Bank name mismatch alert header (non-branded partners)
+   * @uiGroup Dashboard Properties
+   */
+  @Prop() dashboard_bankTaxNameMismatchNonBrandedHeader: string =
+    "Bank account name doesn't match your tax form";
+  /**
+   * @uiName Bank name mismatch alert description (non-branded partners)
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
+   */
+  @Prop() dashboard_bankTaxNameMismatchNonBrandedDescription: string =
+    "The name on your bank account doesn't match the name on your tax form. Go to impact.com to update your payment information or your tax form so the two names match exactly. Your payouts are on hold until this is resolved.";
 
   /**
    * @uiName Withdrawal settings invalid alert header
+   * @uiGroup Dashboard Properties
    */
   @Prop() dashboard_withdrawalSettingsInvalidHeader: string =
     "Your payment information is incomplete or includes invalid characters";
   /**
    * @uiName Withdrawal settings invalid alert description
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
    */
   @Prop() dashboard_withdrawalSettingsInvalidDescription: string =
     "There are missing fields or invalid characters in your payment information. Please review your information and make sure it is correct. Your payouts are on hold until this is resolved.";
+  /**
+   * @uiName Withdrawal settings invalid alert header (non-branded partners)
+   * @uiGroup Dashboard Properties
+   */
+  @Prop() dashboard_withdrawalSettingsInvalidNonBrandedHeader: string =
+    "Payment information is incomplete or contains errors";
+  /**
+   * @uiName Withdrawal settings invalid alert description (non-branded partners)
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
+   */
+  @Prop() dashboard_withdrawalSettingsInvalidNonBrandedDescription: string =
+    "Some required details in your payment information are missing or contain invalid characters. Go to impact.com to review and complete your information. Your payouts are on hold until this is resolved.";
 
   /**
    * @uiName Payment returned alert header
+   * @uiGroup Dashboard Properties
    */
   @Prop() dashboard_paymentReturnedHeader: string = "Payout unsuccessful";
   /**
    * @uiName Payment returned alert description
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
    */
   @Prop() dashboard_paymentReturnedDescription: string =
     "Our recent payment attempt for your earnings was unsuccessful. Please review your payment information and make sure it is correct.";
+  /**
+   * @uiName Payment returned alert description (non-branded partners)
+   * @uiGroup Dashboard Properties
+   * @uiWidget textArea
+   */
+  @Prop() dashboard_paymentReturnedNonBrandedDescription: string =
+    "Your most recent payment for your earnings was returned. Go to impact.com to check that your payment information is correct and up to date.";
 
   /**
    * @uiName Terms and Conditions text

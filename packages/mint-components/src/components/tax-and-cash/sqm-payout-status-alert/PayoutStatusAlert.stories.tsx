@@ -149,3 +149,63 @@ export const PaymentReturned = () => (
     demoData={{ states: { ...defaultProps, status: "PAYMENT_RETURNED" } }}
   ></sqm-payout-status-alert>
 );
+
+export const BeneficiaryNameInvalidNonBranded = () => (
+  <sqm-payout-status-alert
+    demoData={{
+      states: {
+        ...defaultProps,
+        status: "BENEFICIARY_NAME_INVALID",
+        canEditPayoutInfo: false,
+      },
+    }}
+  ></sqm-payout-status-alert>
+);
+
+export const BeneficiaryNameMismatchNonBranded = () => (
+  <sqm-payout-status-alert
+    demoData={{
+      states: {
+        ...defaultProps,
+        status: "BENEFICIARY_NAME_MISMATCH",
+        canEditPayoutInfo: false,
+      },
+    }}
+  ></sqm-payout-status-alert>
+);
+
+export const BankTaxNameMismatchNonBranded = () => (
+  <sqm-payout-status-alert
+    demoData={{
+      states: {
+        ...defaultProps,
+        status: "BANK_TAX_NAME_MISMATCH",
+        canEditPayoutInfo: false,
+      },
+    }}
+  ></sqm-payout-status-alert>
+);
+
+export const WithdrawalSettingsInvalidNonBranded = () => (
+  <sqm-payout-status-alert
+    demoData={{
+      states: {
+        ...defaultProps,
+        status: "WITHDRAWAL_SETTINGS_INVALID",
+        canEditPayoutInfo: false,
+      },
+    }}
+  ></sqm-payout-status-alert>
+);
+
+export const PaymentReturnedNonBranded = () => (
+  <sqm-payout-status-alert
+    demoData={{
+      states: {
+        ...defaultProps,
+        status: "PAYMENT_RETURNED",
+        canEditPayoutInfo: false,
+      },
+    }}
+  ></sqm-payout-status-alert>
+);

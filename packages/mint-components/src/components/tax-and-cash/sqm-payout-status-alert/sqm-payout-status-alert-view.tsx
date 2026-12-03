@@ -2,6 +2,10 @@ import { h } from "@stencil/core";
 import { intl } from "../../../global/global";
 import { createStyleSheet } from "../../../styling/JSS";
 import { EnforceUsTaxComplianceOption, PayoutStatus } from "./usePayoutStatus";
+import {
+  getEditPayoutInfoButtonProps,
+  withPaymentInfoAlertCopy,
+} from "../utils";
 export interface PayoutStatusAlertViewProps {
   states: {
     error: boolean;
@@ -11,6 +15,7 @@ export interface PayoutStatusAlertViewProps {
     belowPayoutThreshold?: boolean;
     minPayoutAmount?: string;
     enforceUsTaxComplianceOption?: EnforceUsTaxComplianceOption;
+    canEditPayoutInfo?: boolean;
   };
   data: {
     type:
@@ -50,14 +55,23 @@ export interface PayoutStatusAlertViewProps {
     paymentHoldOnChangeDescription: string;
     beneficiaryNameInvalidHeader: string;
     beneficiaryNameInvalidDescription: string;
+    beneficiaryNameInvalidNonBrandedHeader: string;
+    beneficiaryNameInvalidNonBrandedDescription: string;
     beneficiaryNameMismatchHeader: string;
     beneficiaryNameMismatchDescription: string;
+    beneficiaryNameMismatchNonBrandedHeader: string;
+    beneficiaryNameMismatchNonBrandedDescription: string;
     bankTaxNameMismatchHeader: string;
     bankTaxNameMismatchDescription: string;
+    bankTaxNameMismatchNonBrandedHeader: string;
+    bankTaxNameMismatchNonBrandedDescription: string;
     withdrawalSettingsInvalidHeader: string;
     withdrawalSettingsInvalidDescription: string;
+    withdrawalSettingsInvalidNonBrandedHeader: string;
+    withdrawalSettingsInvalidNonBrandedDescription: string;
     paymentReturnedHeader: string;
     paymentReturnedDescription: string;
+    paymentReturnedNonBrandedDescription: string;
     w9RequiredHeader: string;
     w9RequiredDescription: string;
     w9RequiredButtonText: string;
@@ -113,7 +127,12 @@ const sheet = createStyleSheet(style);
 const styleString = sheet.toString();
 
 export function PayoutStatusAlertView(props: PayoutStatusAlertViewProps) {
-  const { text, states, data, callbacks } = props;
+  const { states, data, callbacks } = props;
+  const text = withPaymentInfoAlertCopy(props.text, states.canEditPayoutInfo);
+  const editPayoutInfoButtonProps = getEditPayoutInfoButtonProps(
+    states.canEditPayoutInfo,
+    callbacks.onPaymentInfoClick,
+  );
 
   function getAlert(status: PayoutStatus) {
     if (states.error)
@@ -315,7 +334,7 @@ export function PayoutStatusAlertView(props: PayoutStatusAlertViewProps) {
                 disabled={states.loading}
                 type="primary"
                 exportparts="base: primarybutton-base"
-                onClick={callbacks.onPaymentInfoClick}
+                {...editPayoutInfoButtonProps}
               >
                 {text.editPaymentInformationButton}
               </sl-button>
@@ -354,7 +373,7 @@ export function PayoutStatusAlertView(props: PayoutStatusAlertViewProps) {
                 disabled={states.loading}
                 type="primary"
                 exportparts="base: primarybutton-base"
-                onClick={callbacks.onPaymentInfoClick}
+                {...editPayoutInfoButtonProps}
               >
                 {text.editPaymentInformationButton}
               </sl-button>
@@ -393,7 +412,7 @@ export function PayoutStatusAlertView(props: PayoutStatusAlertViewProps) {
                 disabled={states.loading}
                 type="primary"
                 exportparts="base: primarybutton-base"
-                onClick={callbacks.onPaymentInfoClick}
+                {...editPayoutInfoButtonProps}
               >
                 {text.editPaymentInformationButton}
               </sl-button>
@@ -432,7 +451,7 @@ export function PayoutStatusAlertView(props: PayoutStatusAlertViewProps) {
                 disabled={states.loading}
                 type="primary"
                 exportparts="base: primarybutton-base"
-                onClick={callbacks.onPaymentInfoClick}
+                {...editPayoutInfoButtonProps}
               >
                 {text.editPaymentInformationButton}
               </sl-button>
@@ -463,7 +482,7 @@ export function PayoutStatusAlertView(props: PayoutStatusAlertViewProps) {
                 disabled={states.loading}
                 type="primary"
                 exportparts="base: primarybutton-base"
-                onClick={callbacks.onPaymentInfoClick}
+                {...editPayoutInfoButtonProps}
               >
                 {text.editPaymentInformationButton}
               </sl-button>

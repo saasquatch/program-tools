@@ -3,6 +3,10 @@ import { intl } from "../../../global/global";
 import { createStyleSheet } from "../../../styling/JSS";
 import { TaxDocumentType } from "../data";
 import { PayoutStatus } from "../sqm-payout-status-alert/usePayoutStatus";
+import {
+  getEditPayoutInfoButtonProps,
+  withPaymentInfoAlertCopy,
+} from "../utils";
 
 export interface TaxAndCashDashboardProps {
   states: {
@@ -110,14 +114,23 @@ export interface TaxAndCashDashboardProps {
     paymentHoldOnChangeDescription: string;
     beneficiaryNameInvalidHeader: string;
     beneficiaryNameInvalidDescription: string;
+    beneficiaryNameInvalidNonBrandedHeader: string;
+    beneficiaryNameInvalidNonBrandedDescription: string;
     beneficiaryNameMismatchHeader: string;
     beneficiaryNameMismatchDescription: string;
+    beneficiaryNameMismatchNonBrandedHeader: string;
+    beneficiaryNameMismatchNonBrandedDescription: string;
     bankTaxNameMismatchHeader: string;
     bankTaxNameMismatchDescription: string;
+    bankTaxNameMismatchNonBrandedHeader: string;
+    bankTaxNameMismatchNonBrandedDescription: string;
     withdrawalSettingsInvalidHeader: string;
     withdrawalSettingsInvalidDescription: string;
+    withdrawalSettingsInvalidNonBrandedHeader: string;
+    withdrawalSettingsInvalidNonBrandedDescription: string;
     paymentReturnedHeader: string;
     paymentReturnedDescription: string;
+    paymentReturnedNonBrandedDescription: string;
     w9RequiredHeader: string;
     w9RequiredDescription: string;
     w9RequiredButtonText: string;
@@ -401,7 +414,12 @@ const vanillaStyle = `
   `;
 
 export const TaxAndCashDashboardView = (props: TaxAndCashDashboardProps) => {
-  const { states, text, callbacks, slots } = props;
+  const { states, callbacks, slots } = props;
+  const text = withPaymentInfoAlertCopy(props.text, states.canEditPayoutInfo);
+  const editPayoutInfoButtonProps = getEditPayoutInfoButtonProps(
+    states.canEditPayoutInfo,
+    callbacks.onEditPayoutInfo,
+  );
 
   function getAlert(status: PayoutStatus) {
     switch (status) {
@@ -610,7 +628,7 @@ export const TaxAndCashDashboardView = (props: TaxAndCashDashboardProps) => {
                 type="primary"
                 exportparts="base: primarybutton-base"
                 class={sheet.classes.EditBankDetailsButton}
-                onClick={callbacks.onEditPayoutInfo}
+                {...editPayoutInfoButtonProps}
               >
                 {text.editPaymentInformationButton}
               </sl-button>
@@ -652,7 +670,7 @@ export const TaxAndCashDashboardView = (props: TaxAndCashDashboardProps) => {
                 type="primary"
                 exportparts="base: primarybutton-base"
                 class={sheet.classes.EditBankDetailsButton}
-                onClick={callbacks.onEditPayoutInfo}
+                {...editPayoutInfoButtonProps}
               >
                 {text.editPaymentInformationButton}
               </sl-button>
@@ -694,7 +712,7 @@ export const TaxAndCashDashboardView = (props: TaxAndCashDashboardProps) => {
                 type="primary"
                 exportparts="base: primarybutton-base"
                 class={sheet.classes.EditBankDetailsButton}
-                onClick={callbacks.onEditPayoutInfo}
+                {...editPayoutInfoButtonProps}
               >
                 {text.editPaymentInformationButton}
               </sl-button>
@@ -735,7 +753,7 @@ export const TaxAndCashDashboardView = (props: TaxAndCashDashboardProps) => {
               type="default"
               exportparts="base: primarybutton-base"
               class={sheet.classes.EditBankDetailsButton}
-              onClick={callbacks.onEditPayoutInfo}
+              {...editPayoutInfoButtonProps}
             >
               {text.editPaymentInformationButton}
             </sl-button>
@@ -766,7 +784,7 @@ export const TaxAndCashDashboardView = (props: TaxAndCashDashboardProps) => {
               type="primary"
               exportparts="base: primarybutton-base"
               class={sheet.classes.EditBankDetailsButton}
-              onClick={callbacks.onEditPayoutInfo}
+              {...editPayoutInfoButtonProps}
             >
               {text.editPaymentInformationButton}
             </sl-button>
