@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.11
+
+### Patch Changes
+
+- [#579](https://github.com/saasquatch/program-tools/pull/579) [`a91c026`](https://github.com/saasquatch/program-tools/commit/a91c02644fe3aea4457e287b210f7ed8a9a342c6) Thanks [@AndiLuo](https://github.com/AndiLuo)! - Show non-branded payment information alert copy in sqm-payout-status-alert and sqm-tax-and-cash-dashboard when brandedSignup is false, with "Edit payout information" opening impact.com in a new tab. Fix sqm-tax-and-cash `dashboard_bankNameMismatchHeader`/`Description`, which were never forwarded to the dashboard, by renaming them to `dashboard_bankTaxNameMismatchHeader`/`Description`.
+
 ## 2.5.10
 
 ### Patch Changes
