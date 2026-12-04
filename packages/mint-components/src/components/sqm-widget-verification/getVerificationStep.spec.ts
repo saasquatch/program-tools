@@ -33,6 +33,12 @@ describe("getVerificationStep", () => {
     ).toBe("content");
   });
 
+  it("does not skip email verification for a connected user whose email is unverified", () => {
+    expect(getVerificationStep({ impactConnection: { connected: true } })).toBe(
+      "verify"
+    );
+  });
+
   it("prompts partner creation for a verified, unconnected user with a cash reward", () => {
     expect(getVerificationStep({ ...verified, ...cash(1) })).toBe("partner");
   });

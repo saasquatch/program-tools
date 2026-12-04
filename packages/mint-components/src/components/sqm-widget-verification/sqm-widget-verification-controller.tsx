@@ -83,9 +83,9 @@ export class WidgetVerificationController {
       );
 
       if (template) {
-        // use outerHTML if template's innerHTML is unset (only happens in Stencilbook)
+        // innerHTML is unset in Stencilbook; an empty template renders nothing
         const newContent =
-          template.innerHTML || template.firstElementChild.outerHTML;
+          template.innerHTML || template.firstElementChild?.outerHTML || "";
 
         // if template contents are an exact match
         if (newContent === container.innerHTML) {

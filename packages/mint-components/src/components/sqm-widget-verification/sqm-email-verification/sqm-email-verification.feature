@@ -47,7 +47,7 @@ Feature: Cash payout email verification widget
     And the user has email "manual@example.com" saved as their participant email
 
   @motivating
-  Scenario Outline: Email verification prioritises sending to the connected Impact email
+  Scenario Outline: The code is always sent to the participant email
     Given a user with participant email <participantEmail>
     And impactConnection <impactConnection>
     When they click the "Send Code" button
@@ -55,7 +55,14 @@ Feature: Cash payout email verification widget
     And the email is sent to <finalEmail>
 
     Examples:
-      | participantEmail        | impactConnection                       | mutation                       | finalEmail              |
-      | null                    | null                                   | N/A                            | N/A                     |
-      | participant@example.com | null                                   | requestUserEmailVerification   | participant@example.com |
-      | participantEmail        | { user: { email: impact@example.com }} | requestImpactPublisherEmail2FA | impact@example.com      |
+      | participantEmail        | impactConnection                                          | mutation                     | finalEmail              |
+      | participant@example.com | { connected: false, user: null }                          | requestUserEmailVerification | participant@example.com |
+      | participant@example.com | { connected: false, user: { email: impact@example.com } } | requestUserEmailVerification | participant@example.com |
+      | participant@example.com | { connected: true, user: { email: impact@example.com } }  | requestUserEmailVerification | participant@example.com |
+
+  @minutia
+  Scenario: The user's email is never overwritten when it couldn't be looked up
+    Given the user lookup request fails
+    When they enter "manual@example.com" and click the "Send Code" button
+    Then upsertUser is not called
+    And they see the send code error
