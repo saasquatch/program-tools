@@ -110,36 +110,30 @@ Feature: Cash payout code verification widget
     And the partner info modal step is not shown
 
   @motivating
-  Scenario: code-verification sends a 2FA email on first load if it's rendered by itself
-    Given `sqm-code-verification` is included in the page's html
-    But it is not a child element of `sqm-widget-verification`
-    When `sqm-code-verification` loads
-    Then it sends a 2FA email to the user's saved publisher email
-
-  @motivating
-  Scenario Outline: Email verification prioritises sending to the connected Impact email
-    Given a user with participant email <participantEmail>
-    And impactConnection <impactConnection>
-    When the verification email is sent
-    Then <mutation> is called
-    And the email is sent to <finalEmail>
+  Scenario Outline: The host decides which verification the code step performs
+    Given `sqm-code-verification` is rendered by <host>
+    When the user enters a valid code and clicks "Verify"
+    Then the code was sent by <sendMutation>
+    And <verifyMutation> is called
+    And <onVerification>
 
     Examples:
-      | participantEmail        | impactConnection                       | mutation                       | finalEmail              |
-      | null                    | null                                   | N/A                            | N/A                     |
-      | participant@example.com | null                                   | requestUserEmailVerification   | participant@example.com |
-      | participantEmail        | { user: { email: impact@example.com }} | requestImpactPublisherEmail2FA | impact@example.com      |
+      | host                                             | sendMutation                                       | verifyMutation                    | onVerification                                              |
+      | `sqm-widget-verification`                        | requestUserEmailVerification (from the email step) | verifyUserEmail                   | the user's `emailVerified` becomes true                     |
+      | `sqm-banking-info-form` (existing partners only) | requestImpactPublisherEmail2FA (on first load)     | submitImpactPublisherEmail2FACode | the returned access key is used to update banking settings |
 
   @motivating
-  Scenario Outline: Code verification uses different mutations depending on if the user has an impactConnection
-    Given a user with participant email <participantEmail>
-    And impactConnection <impactConnection>
-    And an email was sent with code "123456"
-    When the code is submitted
-    Then <mutation> is called
+  Scenario: Email verification never uses Impact 2FA, even when an Impact user matches the email
+    Given a user with a verified participant email "participant@example.com"
+    And `impactConnection.connected` is false
+    And `impactConnection.user.email` is "participant@example.com" because an Impact user matched their email
+    When they verify their email in `sqm-widget-verification`
+    Then requestUserEmailVerification and verifyUserEmail are called
+    And requestImpactPublisherEmail2FA is not called
 
-    Examples:
-      | participantEmail        | impactConnection                       | mutation                          |
-      | null                    | null                                   | N/A                               |
-      | participant@example.com | null                                   | verifyUserEmail                   |
-      | participantEmail        | { user: { email: impact@example.com }} | submitImpactPublisherEmail2FACode |
+  @minutia
+  Scenario: The widget code step does not send a second code on load
+    Given a user sent a code from the email verification step
+    When the code verification step loads
+    Then no additional verification email is sent
+    And the sub-header shows the email the code was sent to

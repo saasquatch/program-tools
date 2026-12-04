@@ -1,10 +1,9 @@
 import {
   useMutation,
   useParent,
-  useQuery,
   useUserIdentity,
 } from "@saasquatch/component-boilerplate";
-import { useEffect, useState } from "@saasquatch/universal-hooks";
+import { useState } from "@saasquatch/universal-hooks";
 import { gql } from "graphql-request";
 import { SHOW_CODE_NAMESPACE, VERIFICATION_EMAIL_NAMESPACE } from "../keys";
 import { WidgetEmailVerification } from "./sqm-email-verification";
@@ -17,35 +16,6 @@ export const UpsertUserEmailMutation = gql`
       id
       accountId
       email
-    }
-  }
-`;
-
-type User = {
-  id: string;
-  accountId: string;
-  email: string | null;
-  impactConnection: {
-    user: {
-      id: string;
-      email: string | null;
-    } | null;
-  } | null;
-};
-export const UserLookupQuery = gql`
-  query user {
-    viewer {
-      ... on User {
-        id
-        accountId
-        email
-        impactConnection {
-          user {
-            id
-            email
-          }
-        }
-      }
     }
   }
 `;
@@ -84,81 +54,52 @@ export function useUpsertUserEmail() {
   ] as const;
 }
 
+const emailRegex =
+  /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
 export function useWidgetEmailVerification(
   props: WidgetEmailVerification,
 ): WidgetEmailVerificationViewProps {
-  const [_, setShowCode] = useParent<boolean>(SHOW_CODE_NAMESPACE);
-  const [_email, setEmail] = useParent<string>(VERIFICATION_EMAIL_NAMESPACE);
-  const [emailExists, setEmailExists] = useState(false);
-
+  const [, setShowCode] = useParent<boolean>(SHOW_CODE_NAMESPACE);
+  const [, setSentTo] = useParent<string>(VERIFICATION_EMAIL_NAMESPACE);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
-  const [mutationError, setMutationError] = useState(false);
+  const [sendCodeError, setSendCodeError] = useState(false);
+
   const {
-    initialized,
-    send: [sendEmail, { loading: sendLoading, errors }],
-  } = useVerificationEmail();
+    email,
+    emailLoading,
+    emailLoaded,
+    send: [sendEmail],
+  } = useVerificationEmail("participantEmail");
   const [upsertUserEmail] = useUpsertUserEmail();
-  const [loading, setLoading] = useState(true);
-  const { data, loading: initialLoading } = useQuery<
-    { viewer: User } | undefined
-  >(UserLookupQuery, {});
 
-  const emailRegex =
-    /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-
-  useEffect(() => {
-    if (!data?.viewer) return;
-
-    setEmailExists(!!data.viewer.email);
-  }, [data]);
-
-  useEffect(() => {
-    if (initialized) setLoading(false);
-  }, [initialized]);
+  // Only users without an email type one in; it's saved before the code is sent
+  const saveTypedEmail = async (e: any) => {
+    const typed = e.detail?.formData?.get("email")?.toString() ?? "";
+    if (!emailRegex.test(typed)) return undefined;
+    const result = await upsertUserEmail(typed);
+    return result?.upsertUser?.email;
+  };
 
   const submitEmail = async (e: any) => {
     e.preventDefault();
-    if (!data?.viewer) return;
-
-    setLoading(true);
-    setMutationError(false);
     setError(false);
+    setSendCodeError(false);
+    // Never upsert over an email we failed to look up
+    if (!emailLoaded) return setSendCodeError(true);
 
-    let toAddress = data.viewer.email;
-    if (!toAddress) {
-      const formData = e.detail?.formData;
-      const newEmail = formData?.get("email")?.toString() ?? "";
+    setSubmitting(true);
+    try {
+      const toAddress = email || (await saveTypedEmail(e));
+      if (!toAddress) return setError(true);
+      if (!(await sendEmail())) return setSendCodeError(true);
 
-      if (!emailRegex.test(newEmail)) {
-        setError(true);
-        setLoading(false);
-        return;
-      }
-
-      const upsertResult = await upsertUserEmail(newEmail);
-      if (!upsertResult || !upsertResult.upsertUser?.email) {
-        setError(true);
-        setLoading(false);
-        return;
-      }
-      toAddress = upsertResult.upsertUser.email;
-    }
-
-    // UI should not allow this call til initialisation is done
-    if (!initialized) {
-      setLoading(false);
-      return;
-    }
-
-    const result = await sendEmail();
-    if (!result || !result.success) {
-      setMutationError(true);
-    } else {
-      // This is used to let the code verification widget know an email was already sent
-      setEmail(toAddress);
+      setSentTo(toAddress);
       setShowCode(true);
+    } finally {
+      setSubmitting(false);
     }
-    setLoading(false);
   };
 
   return {
@@ -166,11 +107,11 @@ export function useWidgetEmailVerification(
       submitEmail,
     },
     states: {
-      loading,
-      initialLoading: initialLoading && !initialized,
+      loading: submitting,
+      initialLoading: emailLoading,
       error,
-      email: data?.viewer?.email,
-      sendCodeError: mutationError,
+      email,
+      sendCodeError,
     },
     text: props.getTextProps(),
   };

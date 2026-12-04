@@ -149,6 +149,7 @@ Feature: Widget verification flow
       | true          | false     | EXPIRED             | verified slot (entire flow skipped)          |
       | true          | false     | N/A (user has none) | verified slot (entire flow skipped)          |
       | true          | true      | AVAILABLE           | verified slot (entire flow skipped)          |
+      | false         | true      | AVAILABLE           | email verification step                      |
 
   @motivating @ui
   Scenario: Code verification step

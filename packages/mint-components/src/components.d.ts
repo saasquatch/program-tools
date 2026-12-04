@@ -10,6 +10,7 @@ import { BankingInfoFormViewProps } from "./components/tax-and-cash/sqm-banking-
 import { BigStatViewProps } from "./components/sqm-big-stat/sqm-big-stat-view";
 import { CheckboxFieldViewProps } from "./components/sqm-checkbox-field/sqm-checkbox-field-view";
 import { WidgetCodeVerificationViewProps } from "./components/sqm-widget-verification/sqm-code-verification/sqm-code-verification-view";
+import { VerificationType } from "./components/sqm-widget-verification/useVerificationEmail";
 import { CouponCodeViewProps } from "./components/sqm-coupon-code/sqm-coupon-code-view";
 import { UseDocusignFormResult } from "./components/tax-and-cash/sqm-docusign-form/useDocusignForm";
 import { DropdownFieldViewProps } from "./components/sqm-dropdown-field/sqm-dropdown-field-view";
@@ -709,6 +710,10 @@ export namespace Components {
           * @uiName Reverify code widget header text
          */
         "reverifyCodeHeaderText": string;
+        /**
+          * @undocumented
+         */
+        "verificationType": VerificationType;
         /**
           * @uiName Verify code widget header text
          */
@@ -11232,6 +11237,10 @@ declare namespace LocalJSX {
           * @uiName Reverify code widget header text
          */
         "reverifyCodeHeaderText"?: string;
+        /**
+          * @undocumented
+         */
+        "verificationType"?: VerificationType;
         /**
           * @uiName Verify code widget header text
          */

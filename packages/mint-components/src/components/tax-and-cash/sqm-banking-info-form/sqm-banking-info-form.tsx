@@ -743,6 +743,7 @@ export class BankingInfoForm {
             label={props.text.verifyEmailHeaderText}
           >
             <sqm-code-verification
+              verificationType="impactPublisher2FA"
               verifyCodeHeaderText={verifyDescription}
               reverifyCodeHeaderText={verifyDescription}
               onVerification={props.callbacks.onVerification}

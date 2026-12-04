@@ -1,78 +1,30 @@
-import {
-  useMutation,
-  useParent,
-  useParentValue,
-  useUserIdentity,
-} from "@saasquatch/component-boilerplate";
-import { useEffect, useHost, useState } from "@saasquatch/stencil-hooks";
-import { gql } from "graphql-request";
-import {
-  SHOW_CODE_NAMESPACE,
-  VERIFICATION_EMAIL_NAMESPACE,
-  VERIFICATION_EVENT_KEY,
-} from "../keys";
-import { WidgetCodeVerification } from "./sqm-code-verification";
+import { useParent, useParentValue } from "@saasquatch/component-boilerplate";
+import { useEffect, useState } from "@saasquatch/stencil-hooks";
+import { SHOW_CODE_NAMESPACE, VERIFICATION_EMAIL_NAMESPACE } from "../keys";
 import { useVerificationEmail } from "../useVerificationEmail";
+import { WidgetCodeVerification } from "./sqm-code-verification";
+import { WidgetCodeVerificationViewProps } from "./sqm-code-verification-view";
 
-export const VerifyEmailWithCodeMutation = gql`
-  mutation submitImpactPublisherEmail2FACode(
-    $user: UserIdInput!
-    $code: String!
-  ) {
-    submitImpactPublisherEmail2FACode(user: $user, code: $code) {
-      verifiedEmail
-      accessKey
-    }
-  }
-`;
-
-export function useCodeVerificationMutation() {
-  const user = useUserIdentity();
-  const [request, { loading, data, errors }] = useMutation(
-    VerifyEmailWithCodeMutation
-  );
-
-  const verifyUserWithCodeMutation = async (code: string) => {
-    try {
-      const result = await request({
-        user: {
-          id: user.id,
-          accountId: user.accountId,
-        },
-        code,
-      });
-      if (result instanceof Error || !result) throw new Error();
-
-      return result;
-    } catch (e) {
-      console.error("Failed to verify user", e);
-      return null;
-    }
-  };
-
-  return [verifyUserWithCodeMutation, { loading, data, errors }] as const;
-}
-
-export function useWidgetCodeVerification(props: WidgetCodeVerification) {
-  const host = useHost();
-  const [_, setShowCode] = useParent(SHOW_CODE_NAMESPACE);
-  const email = useParentValue<string | undefined>(
+export function useWidgetCodeVerification(
+  props: WidgetCodeVerification
+): WidgetCodeVerificationViewProps {
+  const [, setShowCode] = useParent(SHOW_CODE_NAMESPACE);
+  const sentTo = useParentValue<string | undefined>(
     VERIFICATION_EMAIL_NAMESPACE
   );
 
-  const [emailSent, setEmailSent] = useState(false);
   const [emailResent, setEmailResent] = useState(false);
   const [codeRef, setCodeRef] = useState<HTMLDivElement>(null);
   const [validationError, setValidationError] = useState(false);
-  const [emailError, setEmailError] = useState(false);
   const [routing, setRouting] = useState(false);
 
   const {
-    initialized,
-    verificationEmail,
-    send: [sendEmail, { loading: sendLoading, errors: sendErrors }],
-    verify: [verifyEmail, { loading: verifyLoading, errors: verifyErrors }],
-  } = useVerificationEmail();
+    email,
+    emailLoading,
+    sendOnMount,
+    send: [sendEmail, { loading: sendLoading }],
+    verify: [verifyCode, { loading: verifyLoading }],
+  } = useVerificationEmail(props.verificationType);
 
   useEffect(() => {
     if (!codeRef) return;
@@ -121,17 +73,7 @@ export function useWidgetCodeVerification(props: WidgetCodeVerification) {
   };
 
   const resendEmail = async () => {
-    // UI should only allow this to be called if initialized, but checking just in case
-    if (!initialized) return;
-
-    const result = await sendEmail();
-    if (!result) {
-      setEmailError(true);
-      return;
-    }
-
-    if (emailSent) setEmailResent(true);
-    setEmailSent(true);
+    if (await sendEmail()) setEmailResent(true);
   };
 
   const submitCode = async () => {
@@ -151,13 +93,10 @@ export function useWidgetCodeVerification(props: WidgetCodeVerification) {
       code = `${code}${element.value}`;
     });
 
-    // UI should only allow this to be called if initialized, but checking just in case
-    if (!initialized) return;
-
     setValidationError(false);
-    const res = await verifyEmail(code);
+    const res = await verifyCode(code);
 
-    if (res?.success) {
+    if (res) {
       // Keep this step (and its spinner) up until the parent has picked the next step
       setRouting(true);
       try {
@@ -172,23 +111,17 @@ export function useWidgetCodeVerification(props: WidgetCodeVerification) {
   };
 
   useEffect(() => {
-    // Wait for mutations to be determined from user lookup
-    if (!initialized) return;
-
-    // email should already exist if user has completed email-verification
-    if (!email) resendEmail();
-    else setEmailSent(true);
-  }, [initialized]);
+    if (sendOnMount) sendEmail();
+  }, []);
 
   return {
     refs: {
       codeWrapperRef: setCodeRef,
     },
     states: {
-      email: verificationEmail,
+      email: sentTo || email,
       emailResent,
-      resendError: sendErrors || verifyErrors,
-      initialiseLoading: !initialized,
+      initialiseLoading: emailLoading,
       loading: sendLoading || verifyLoading || routing,
       verifyFailed: !!validationError,
     },
