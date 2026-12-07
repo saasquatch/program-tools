@@ -5,6 +5,7 @@ import { demoMerge } from "../../../utils/demoMerge";
 import { DemoData } from "../../../global/demo";
 import { getProps } from "../../../utils/utils";
 import { VERIFICATION_PARENT_NAMESPACE } from "../keys";
+import { VerificationType } from "../useVerificationEmail";
 import {
   WidgetCodeVerificationView,
   WidgetCodeVerificationViewProps,
@@ -76,6 +77,11 @@ export class WidgetCodeVerification {
    * @undocumented
    */
   @Prop() onVerification?: (token: string) => any;
+
+  /**
+   * @undocumented
+   */
+  @Prop() verificationType: VerificationType = "participantEmail";
 
   constructor() {
     withHooks(this);

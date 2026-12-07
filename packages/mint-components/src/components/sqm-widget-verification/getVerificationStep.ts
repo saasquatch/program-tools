@@ -11,10 +11,10 @@ export type VerificationStep = "verify" | "partner" | "content";
 export function getVerificationStep(
   viewer: VerificationViewer | undefined
 ): VerificationStep {
-  if (viewer?.impactConnection?.connected) return "content";
   const emailVerified =
     viewer?.emailVerified || viewer?.managedIdentity?.emailVerified;
   if (!emailVerified) return "verify";
+  if (viewer?.impactConnection?.connected) return "content";
   // A missing count is unknown, not zero, so fail closed to the partner step
   const cashRewardCount = viewer?.cashRewards?.totalCount;
   return cashRewardCount == null || cashRewardCount > 0 ? "partner" : "content";
